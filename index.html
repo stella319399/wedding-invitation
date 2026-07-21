@@ -154,7 +154,7 @@
 
         /* Message Section */
         .section-padding {
-            padding: 50px 25px;
+            padding: 40px 25px;
             text-align: center;
         }
 
@@ -170,7 +170,7 @@
             font-size: 0.85rem;
             color: #999;
             letter-spacing: 2px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .invitation-text {
@@ -216,6 +216,143 @@
             font-size: 0.75rem;
             color: #888;
             margin-top: 4px;
+        }
+
+        /* Seating Search Section */
+        .seating-section {
+            background-color: rgba(247, 245, 240, 0.6);
+            border-top: 1px solid var(--light-green);
+            border-bottom: 1px solid var(--light-green);
+            padding: 40px 25px;
+            text-align: center;
+        }
+
+        .search-box-container {
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 45px 14px 20px;
+            border: 1px solid var(--warm-sage);
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-green);
+            box-shadow: 0 4px 15px rgba(138, 154, 134, 0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--accent-green);
+            cursor: pointer;
+        }
+
+        .search-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: var(--white);
+            border: 1px dashed var(--accent-green);
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .search-result.active {
+            display: block;
+        }
+
+        .result-table-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark-text);
+            margin-top: 5px;
+        }
+
+        .result-desc {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .seat-map-container {
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--light-green);
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .seat-map-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .map-hint {
+            padding: 8px;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            background-color: #f0f4ef;
+        }
+
+        /* Modal for Seat Map */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+            overflow: auto;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2001;
         }
 
         /* Information Section */
@@ -453,8 +590,41 @@
             </div>
         </section>
 
+        <!-- Seating Inquiry & Map Section -->
+        <section class="seating-section">
+            <h2 class="section-title">Seating Guide</h2>
+            <p class="section-subtitle">宴客座位查詢與平面圖</p>
+
+            <!-- Search Box -->
+            <div class="search-box-container">
+                <input type="text" id="guestNameInput" class="search-input" placeholder="請輸入您的姓名（例：王大明）" onkeyup="searchSeat()">
+                <button class="search-btn">🔍</button>
+            </div>
+
+            <!-- Search Result Container -->
+            <div id="searchResult" class="search-result">
+                <div class="result-desc">親愛的 <span id="resultGuestName" style="color: var(--accent-green); font-weight: bold;"></span>，您的座位在：</div>
+                <div id="resultTableName" class="result-table-name">男方親友 - 第 3 桌</div>
+                <div id="resultTableDesc" class="result-desc" style="margin-top: 5px;">靠近紅毯左側 / 靠近舞台</div>
+            </div>
+
+            <!-- Full Seat Map Preview -->
+            <div class="seat-map-container" onclick="openModal()">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="全區座位平面圖示意圖">
+                <div class="map-hint">🔍 點擊查看「全區座位平面圖」大圖</div>
+            </div>
+        </section>
+
+        <!-- Modal for Full-size Seat Map -->
+        <div id="mapModal" class="modal">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-content">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="全區座位平面圖大圖">
+            </div>
+        </div>
+
         <!-- Event Information -->
-        <section class="section-padding" style="padding-top: 20px;">
+        <section class="section-padding">
             <h2 class="section-title">Wedding Information</h2>
             <p class="section-subtitle">宴客時間與地點</p>
 
@@ -474,7 +644,7 @@
                     <strong>新悅花園酒店 鑽石廳</strong><br>
                     嘉義市東區保順路69號
                 </div>
-                <a href="https://maps.app.goo.gl/3MCQ6Ma9JWUXm9Vi7" target="_blank" class="btn-map">Google 地圖導航</a>
+                <a href="https://share.google/P88zUB2xOp4YRxkWY" target="_blank" class="btn-map">Google 地圖導航</a>
             </div>
 
             <!-- Transportation Details -->
@@ -567,6 +737,47 @@
     <div id="toast">已收到您的回覆，感謝您的祝福！</div>
 
     <script>
+        // Seat Data Configuration
+        // 可以在這裡新增／編輯賓客與桌號資料
+        const seatData = [
+            { name: "王大明", table: "男方親友 - 第 1 桌 (主桌)", desc: "舞台正前方" },
+            { name: "陳小美", table: "女方親友 - 第 2 桌", desc: "主桌左側 / 靠近入口" },
+            { name: "張三", table: "男方大學同學 - 第 5 桌", desc: "紅毯右側第二桌" },
+            { name: "李四", table: "女方國中同學 - 第 6 桌", desc: "紅毯左側第二桌" }
+        ];
+
+        function searchSeat() {
+            const inputName = document.getElementById("guestNameInput").value.trim();
+            const resultDiv = document.getElementById("searchResult");
+            
+            if (inputName === "") {
+                resultDiv.classList.remove("active");
+                return;
+            }
+
+            const foundGuest = seatData.find(g => g.name.includes(inputName));
+
+            if (foundGuest) {
+                document.getElementById("resultGuestName").innerText = foundGuest.name;
+                document.getElementById("resultTableName").innerText = foundGuest.table;
+                document.getElementById("resultTableDesc").innerText = foundGuest.desc;
+            } else {
+                document.getElementById("resultGuestName").innerText = inputName;
+                document.getElementById("resultTableName").innerText = "尚未查到座位資訊";
+                document.getElementById("resultTableDesc").innerText = "請確認名字是否輸入正確，或於宴客當天由現場招待引導您入座。";
+            }
+            resultDiv.classList.add("active");
+        }
+
+        // Modal Logic for Seat Map
+        function openModal() {
+            document.getElementById("mapModal").classList.add("active");
+        }
+
+        function closeModal() {
+            document.getElementById("mapModal").classList.remove("active");
+        }
+
         // Image Carousel Logic
         let currentSlide = 0;
         const slides = document.querySelectorAll('.carousel-slide');
@@ -582,7 +793,6 @@
             dots[currentSlide].classList.add('active');
         }
 
-        // Auto play slider
         setInterval(() => {
             let nextSlide = (currentSlide + 1) % slides.length;
             setSlide(nextSlide);
@@ -620,11 +830,9 @@
         function handleFormSubmit(event) {
             event.preventDefault();
             
-            // Show toast message
             const toast = document.getElementById('toast');
             toast.classList.add('show');
             
-            // Reset form
             document.getElementById('rsvpForm').reset();
             
             setTimeout(() => {
