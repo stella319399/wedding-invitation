@@ -1,1178 +1,844 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a5a78">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="robots" content="noindex">
-<title>沖繩 12/18–12/22</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-/* VOICE: 兩人自駕的旅伴手冊，輕快、清楚、手機一手可用
-   IDEA: 一本隨身旅遊小冊＋登機證：每天一頁，時間大字懸掛
-   PICTURE: 頂部海平線與夕陽的海景帶，下方就是可用的行程表
-   COLOUR and TYPE: 深海藍為主、珊瑚紅點綴、湖水藍輔助；Noto Sans TC 900/400
-   LAYOUT: 分頁導覽（行程/美食/逛街/匯率/天氣/記帳/清單/資訊），窄螢幕單欄 */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#061a23);--ink:light-dark(#0d2530,#e8f3f5);--mute:light-dark(#4f6670,#9fb8c0);
---card:light-dark(#f7f2ea,#0e2a36);--line:light-dark(#e3dccf,#1d4150);
---sea:light-dark(#0a5a78,#5cc2d6);--deep:#0a4a63;--coral:light-dark(#e8492b,#ff7a5c);--teal:light-dark(#0f8fa0,#4fd0de);
---chip:light-dark(#e6f3f6,#123744)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--sea)}
-h1,h2,h3{font-weight:900;line-height:1.15;margin:0;text-wrap:balance}
-h2{font-size:clamp(24px,5vw,34px)}h3{font-size:18px}
-.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
-.hero{position:relative;color:#fff;background:linear-gradient(#0b3f58,#0a5a78 55%,#0d7a8e);overflow:hidden}
-.sun{position:absolute;right:12%;bottom:52px;width:64px;height:64px;border-radius:50%;background:radial-gradient(#ffd6a0,#ff7a5c);opacity:.95}
-.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:110px}
-.hero .wrap{position:relative;padding-top:28px;padding-bottom:96px}
-.hero h1{font-size:clamp(32px,7vw,52px)}
-.hero p{margin:6px 0 0;opacity:.92}
-.cd{display:inline-flex;gap:8px;align-items:baseline;margin-top:14px;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-weight:700}
-.cd b{font-size:22px}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:4px;padding:8px max(4vw,14px);max-width:980px;margin:0 auto}
-nav a{flex:none;text-decoration:none;color:var(--ink);padding:9px 14px;border-radius:999px;font-weight:700;font-size:15px;min-height:40px}
-nav a.on{background:var(--sea);color:var(--bg)}
-.scroll{overflow-x:auto;scrollbar-width:none}
-section.view{display:none;padding:22px 0 60px}section.view.on{display:block}
-.days{display:flex;gap:8px;margin:14px 0 6px}
-.days button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;text-align:left;line-height:1.25}
-.days button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-.days button.on{background:var(--coral);border-color:var(--coral);color:#fff}.days button.on small{color:#fff}
-.dayhead{margin:16px 0 8px}
-.dayhead p{margin:4px 0 0;color:var(--mute)}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.tl .tm{font-weight:900;font-size:19px;color:var(--sea);white-space:nowrap;font-variant-numeric:tabular-nums}
-.tl .tm small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
-.tl .tt{font-weight:700;font-size:17px}
-.tl .nt{color:var(--mute);font-size:15px;margin-top:2px}
-.tl li.mv{padding:6px 0}.tl li.mv .tm{font-size:13px;font-weight:500;color:var(--mute)}
-.tl li.mv .tt{font-weight:500;font-size:14px;color:var(--mute)}
-.tl li.now{background:var(--chip);border-radius:12px;padding-inline:8px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:6px;margin-right:6px;background:var(--chip);color:var(--sea);white-space:nowrap}
-.tag.eat{background:#ffe5dd;color:#b0321a}.tag.shop{background:#fff1c9;color:#7a5600}.tag.spot{background:#dff3e3;color:#1d6b33}.tag.car{background:#e8e4ff;color:#4a3aa8}
-.map{font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none;margin-left:6px}
-.warn{background:light-dark(#fff3ef,#2a1a16);border-left:4px solid var(--coral);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:15px}
-.card{background:var(--card);border-radius:16px;padding:16px 18px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
-.grid .card{margin:0}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.filters button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
-.filters button.on{background:var(--sea);color:var(--bg);border-color:var(--sea)}
-.btn.pri{background:var(--coral);color:#fff;border-color:var(--coral);font-weight:700}
-input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
-.meta{font-size:14px;color:var(--mute);margin:4px 0}
-.price{font-weight:700;color:var(--coral);white-space:nowrap}
-.conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
-.big{font-size:clamp(34px,9vw,58px);font-weight:900;line-height:1;color:var(--sea);font-variant-numeric:tabular-nums}
-.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bar{height:10px;border-radius:5px;background:var(--teal)}
-.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:15px}
-.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
-.kpi{display:flex;flex-wrap:wrap;gap:22px;align-items:baseline}
-.kpi div b{display:block;font-size:clamp(26px,6vw,38px);font-weight:900;color:var(--sea);font-variant-numeric:tabular-nums}
-.chk{list-style:none;padding:0;margin:0}
-.chk li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.chk input{width:24px;height:24px;min-height:0;flex:none}
-.chk li.done span{text-decoration:line-through;color:var(--mute)}
-.chk .x{margin-left:auto;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;min-width:44px;min-height:44px}
-.jp{font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.3}
-.status{font-size:13px;color:var(--mute)}
-details summary{cursor:pointer;font-weight:700;padding:6px 0}
-.floor b{color:var(--sea)}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.conv{grid-template-columns:1fr}.tl li{grid-template-columns:4.4em minmax(0,1fr)}table{font-size:13px}}
-@media(prefers-reduced-motion:no-preference){.view.on{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stella & Hsiu Wedding Invitation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f7f5f0;
+            --text-color: #5a6058;
+            --accent-green: #8a9a86;
+            --light-green: #e2e7e1;
+            --warm-sage: #a3b19b;
+            --soft-rose: #d8c3bc;
+            --dark-text: #3c423b;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            box-shadow: 0 0 25px rgba(0,0,0,0.05);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hero / Cover Section */
+        .hero {
+            padding: 60px 20px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(226,231,225,0.4) 0%, rgba(255,255,255,1) 100%);
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            color: var(--dark-text);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .hero-title span {
+            font-size: 2.2rem;
+            font-style: italic;
+            color: var(--soft-rose);
+            margin: 0 10px;
+        }
+
+        .wedding-date-hero {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: var(--accent-green);
+            margin-top: 15px;
+            border-top: 1px solid var(--light-green);
+            border-bottom: 1px solid var(--light-green);
+            display: inline-block;
+            padding: 5px 25px;
+        }
+
+        /* Main Image / Carousel Section */
+        .photo-section {
+            padding: 20px;
+        }
+
+        .carousel-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background-color: #f0f0f0;
+            aspect-ratio: 4 / 5;
+        }
+
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide.active {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background-color: var(--white);
+            width: 20px;
+            border-radius: 10px;
+        }
+
+        /* Message Section */
+        .section-padding {
+            padding: 40px 25px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .section-subtitle {
+            font-size: 0.85rem;
+            color: #999;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .invitation-text {
+            font-size: 0.95rem;
+            color: var(--dark-text);
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        /* Countdown Section */
+        .countdown-container {
+            background-color: rgba(226, 231, 225, 0.3);
+            border-radius: 16px;
+            padding: 30px 15px;
+            margin: 20px;
+            text-align: center;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .countdown-box {
+            background-color: var(--white);
+            padding: 12px;
+            border-radius: 8px;
+            min-width: 65px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .countdown-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* Seating Search Section */
+        .seating-section {
+            background-color: rgba(247, 245, 240, 0.6);
+            border-top: 1px solid var(--light-green);
+            border-bottom: 1px solid var(--light-green);
+            padding: 40px 25px;
+            text-align: center;
+        }
+
+        .search-box-container {
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 45px 14px 20px;
+            border: 1px solid var(--warm-sage);
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-green);
+            box-shadow: 0 4px 15px rgba(138, 154, 134, 0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--accent-green);
+            cursor: pointer;
+        }
+
+        .search-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: var(--white);
+            border: 1px dashed var(--accent-green);
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .search-result.active {
+            display: block;
+        }
+
+        .result-table-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark-text);
+            margin-top: 5px;
+        }
+
+        .result-desc {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .seat-map-container {
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--light-green);
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .seat-map-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .map-hint {
+            padding: 8px;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            background-color: #f0f4ef;
+        }
+
+        /* Modal for Seat Map */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+            overflow: auto;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        /* Information Section */
+        .info-card {
+            background-color: var(--white);
+            border: 1px solid var(--light-green);
+            border-radius: 12px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            margin-bottom: 10px;
+        }
+
+        .info-title {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .info-detail {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .btn-map {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-map:hover {
+            background-color: var(--warm-sage);
+        }
+
+        /* Transportation Details */
+        .transport-list {
+            text-align: left;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .transport-item {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            border-left: 2px solid var(--light-green);
+        }
+
+        .transport-item strong {
+            color: var(--accent-green);
+            display: block;
+        }
+
+        /* RSVP Form Section */
+        .rsvp-section {
+            background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(226,231,225,0.3) 100%);
+            padding: 40px 25px 60px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--dark-text);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background-color: var(--white);
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-green);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 12px rgba(138, 154, 134, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--warm-sage);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 30px;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #aaa;
+            letter-spacing: 2px;
+        }
+
+        /* Toast notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--dark-text);
+            color: #fff;
+            text-align: center;
+            border-radius: 25px;
+            padding: 12px;
+            position: fixed;
+            z-index: 1000;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.5s, bottom 0.5s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+    </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <h1>沖繩自駕 5 天 4 夜</h1>
-    <p>2026/12/18（五）– 12/22（二）・2 人・去程 NU308／回程 NU301・住縣廳前阿爾蒙特飯店・Holiday Rent a Car 送車到飯店</p>
-    <div class="cd" id="cd">出發倒數</div>
-  </div>
-  <div class="sun" aria-hidden="true"></div>
-  <svg viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
-    <defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd6a0"/><stop offset="1" stop-color="#ff7a5c"/></radialGradient></defs>
-    <path d="M0 52 Q150 40 300 52 T600 52 T900 52 T1200 52 V110 H0Z" fill="#0f8fa0" opacity=".55"/>
-    <path d="M0 66 Q150 54 300 66 T600 66 T900 66 T1200 66 V110 H0Z" fill="#16a3b5" opacity=".7"/>
-    <path d="M0 82 Q200 70 400 82 T800 82 T1200 82 V110 H0Z" fill="var(--bg)"/>
-  </svg>
-</header>
-<nav><div class="scroll" id="nav">
-  <a href="#plan">每日行程</a><a href="#food">餐廳</a><a href="#shop">景點・逛街</a><a href="#rec">網友推薦</a><a href="#yen">匯率換算</a><a href="#weather">天氣</a><a href="#tax">退稅新制</a><a href="#coupon">優惠券</a><a href="#money">記帳</a><a href="#buy">代購</a><a href="#want">想買</a><a href="#lists">清單</a><a href="#info">實用資訊</a>
-</div></nav>
 
-<main class="wrap">
-<section class="view" id="v-plan">
-  <h2>每日行程</h2>
-  <div class="days scroll" id="days"></div>
-  <div id="dayview"></div>
-</section>
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <p class="hero-subtitle">Wedding Invitation</p>
+            <h1 class="hero-title">Stella <span>&</span> Hsiu</h1>
+            <div>
+                <p class="wedding-date-hero">2027 . 03 . 13</p>
+            </div>
+        </header>
 
-<section class="view" id="v-food">
-  <h2>餐廳介紹</h2>
-  <p class="meta">標「行程中」的是已排進行程的店。營業時間與價位來自你的筆記，出發前建議再看一次 Google 地圖的最新資訊。</p>
-  <input id="fq" type="search" placeholder="搜尋店名、地區或菜色" aria-label="搜尋餐廳">
-  <div class="filters" id="ff"></div>
-  <div class="grid" id="flist"></div>
-</section>
+        <!-- Gallery / Photo Section -->
+        <section class="photo-section">
+            <div class="carousel-container">
+                <div class="carousel-slide active">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Wedding Photo 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" alt="Wedding Photo 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Wedding Photo 3">
+                </div>
+                
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="setSlide(0)"></span>
+                    <span class="dot" onclick="setSlide(1)"></span>
+                    <span class="dot" onclick="setSlide(2)"></span>
+                </div>
+            </div>
+        </section>
 
-<section class="view" id="v-shop">
-  <h2>景點・逛街</h2>
-  <div class="filters" id="sf"></div>
-  <div id="slist"></div>
-</section>
+        <!-- Invitation Message -->
+        <section class="section-padding">
+            <h2 class="section-title">Save The Date</h2>
+            <p class="section-subtitle">誠摯邀請您見證我們的幸福時刻</p>
+            <p class="invitation-text">
+                兩顆心的交集，織就了未來的幸福。<br>
+                在這個特別的日子裡，<br>
+                我們誠摯地邀請您共享這份喜樂與甜美，<br>
+                為我們的愛情開啟全新的篇章。
+            </p>
+        </section>
 
-<section class="view" id="v-rec">
-  <h2>網友推薦必吃必買</h2>
-  <p class="meta">整理自你 Threads「沖繩」聊天室存的 54 則貼文、底下留言和照片（2026/12/7 整理）。照片是網友的，不放進網站，按「看原文照片」就能看到。「多人推」是有兩篇以上提到；「行程中」是已經排進你的行程；「飯店附近」是縣廳前、國際通一帶，走路就到。</p>
-  <div class="filters" id="rtype"></div>
-  <div class="filters" id="rcat"></div>
-  <div class="filters" id="rflag"></div>
-  <input id="rq" type="search" placeholder="搜尋店名、商品或地區" aria-label="搜尋推薦">
-  <div class="grid" id="rlist" style="margin-top:12px"></div>
-  <details class="card" style="margin-top:14px"><summary>這 2 則是影片，沒辦法看出店名或商品</summary><div id="rimg" class="meta"></div></details>
-</section>
+        <!-- Countdown Section -->
+        <section class="countdown-container">
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--accent-green); font-weight: 400;">Counting Down To Our Big Day</h3>
+            <div class="countdown-grid">
+                <div class="countdown-box">
+                    <div id="days" class="countdown-number">00</div>
+                    <div class="countdown-label">DAYS</div>
+                </div>
+                <div class="countdown-box">
+                    <div id="hours" class="countdown-number">00</div>
+                    <div class="countdown-label">HOURS</div>
+                </div>
+                <div class="countdown-box">
+                    <div id="minutes" class="countdown-number">00</div>
+                    <div class="countdown-label">MINS</div>
+                </div>
+                <div class="countdown-box">
+                    <div id="seconds" class="countdown-number">00</div>
+                    <div class="countdown-label">SECS</div>
+                </div>
+            </div>
+        </section>
 
-<section class="view" id="v-yen">
-  <h2>日幣換算</h2>
-  <div class="card">
-    <div class="conv">
-      <div><label for="jpy">日幣 ¥</label><input id="jpy" type="number" inputmode="decimal" value="1000"></div>
-      <div><label>約等於台幣</label><div class="big" id="twd">NT$ 0</div></div>
+        <!-- Seating Inquiry & Map Section -->
+        <section class="seating-section">
+            <h2 class="section-title">Seating Guide</h2>
+            <p class="section-subtitle">宴客座位查詢與平面圖</p>
+
+            <!-- Search Box -->
+            <div class="search-box-container">
+                <input type="text" id="guestNameInput" class="search-input" placeholder="請輸入您的姓名（例：王大明）" onkeyup="searchSeat()">
+                <button class="search-btn">🔍</button>
+            </div>
+
+            <!-- Search Result Container -->
+            <div id="searchResult" class="search-result">
+                <div class="result-desc">親愛的 <span id="resultGuestName" style="color: var(--accent-green); font-weight: bold;"></span>，您的座位在：</div>
+                <div id="resultTableName" class="result-table-name">男方親友 - 第 3 桌</div>
+                <div id="resultTableDesc" class="result-desc" style="margin-top: 5px;">靠近紅毯左側 / 靠近舞台</div>
+            </div>
+
+            <!-- Full Seat Map Preview -->
+            <div class="seat-map-container" onclick="openModal()">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="全區座位平面圖示意圖">
+                <div class="map-hint">🔍 點擊查看「全區座位平面圖」大圖</div>
+            </div>
+        </section>
+
+        <!-- Modal for Full-size Seat Map -->
+        <div id="mapModal" class="modal">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-content">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="全區座位平面圖大圖">
+            </div>
+        </div>
+
+        <!-- Event Information -->
+        <section class="section-padding">
+            <h2 class="section-title">Wedding Information</h2>
+            <p class="section-subtitle">宴客時間與地點</p>
+
+            <div class="info-card">
+                <div class="info-icon">✦</div>
+                <div class="info-title">時間</div>
+                <div class="info-detail">
+                    2027 年 03 月 13 日 (星期六)<br>
+                    午宴 12:00 入席 (11:30 開放大廳迎賓)
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <div class="info-title">地點</div>
+                <div class="info-detail">
+                    <strong>新悅花園酒店 鑽石廳</strong><br>
+                    嘉義市東區保順路69號
+                </div>
+                <a href="https://share.google/P88zUB2xOp4YRxkWY" target="_blank" class="btn-map">Google 地圖導航</a>
+            </div>
+
+            <!-- Transportation Details -->
+            <div class="info-card" style="text-align: left;">
+                <div class="info-title" style="text-align: center;">交通資訊</div>
+                <div class="transport-list">
+                    <div class="transport-item">
+                        <strong>🚗 自行開車</strong>
+                        國道 1 號下嘉義交流道，往嘉義市區方向，沿北港路轉世賢路至保順路即可抵達。飯店提供專屬地下與戶外免費停車場。
+                    </div>
+                    <div class="transport-item">
+                        <strong>🚄 高鐵轉乘</strong>
+                        搭至高鐵嘉義站，可轉乘 BRT 公車或計程車（約 25 分鐘車程）前往飯店。
+                    </div>
+                    <div class="transport-item">
+                        <strong>🚆 台鐵轉乘</strong>
+                        搭至嘉義火車站，搭乘計程車約 10-15 分鐘即可抵達。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Form Section -->
+        <section class="rsvp-section">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 class="section-title">RSVP</h2>
+                <p class="section-subtitle">出席統計表單</p>
+                <p style="font-size: 0.85rem; color: #777;">為了能給您最好的接待，請於 2027.02.01 前填妥回覆，謝謝您！</p>
+            </div>
+
+            <form id="rsvpForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">您的姓名 *</label>
+                    <input type="text" id="name" class="form-control" placeholder="請輸入姓名" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">聯絡電話 *</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="請輸入電話" required>
+                </div>
+
+                <div class="form-group">
+                    <label>是否出席宴會 *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="attend" value="yes" checked> 期待出席
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attend" value="no"> 遺撼無法出席
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">出席人數</label>
+                    <select id="guests" class="form-control">
+                        <option value="1">1 位</option>
+                        <option value="2">2 位</option>
+                        <option value="3">3 位</option>
+                        <option value="4">4 位</option>
+                        <option value="5">5 位以上</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="diet">飲食習慣</label>
+                    <select id="diet" class="form-control">
+                        <option value="normal">葷食</option>
+                        <option value="vegetarian">素食</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">祝福話語 / 備註</label>
+                    <textarea id="message" class="form-control" rows="3" placeholder="給新人的祝福..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">送出回覆</button>
+            </form>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Stella & Hsiu</p>
+            <p style="font-size: 0.75rem; margin-top: 5px; color: #ccc;">With Love & Gratitude</p>
+        </footer>
     </div>
-    <div class="quick" id="qk"></div>
-    <div class="conv" style="margin-top:18px">
-      <div><label for="twdin">台幣 NT$ → 日幣</label><input id="twdin" type="number" inputmode="decimal" placeholder="輸入台幣"></div>
-      <div><label>約等於日幣</label><div class="big" id="jpyout" style="font-size:clamp(26px,7vw,40px)">¥ 0</div></div>
-    </div>
-  </div>
-  <div class="card">
-    <p style="margin:0 0 8px"><b id="rateline">匯率讀取中…</b></p>
-    <label for="rate">自己設定匯率（1 日圓 = ? 台幣）</label>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="rate" type="number" step="0.0001" inputmode="decimal" style="max-width:180px"><button class="btn" id="rateReset">改回即時匯率</button></div>
-    <p class="meta">即時匯率是國際市場的中間價，每天更新。你在台灣換日幣現金時，銀行給的價錢通常會再貴 2–3%（台灣銀行「現金賣出」）。想算得更貼近實際花費，可以到 <a href="https://rate.bot.com.tw/xrt?Lang=zh-TW">台灣銀行牌告匯率</a> 查「現金賣出」，填到上面就會改用你設定的匯率。刷卡另外再加發卡銀行的海外手續費（通常 1.5%）。</p>
-  </div>
-  <div class="card"><h3>價錢速查表</h3><table id="ptab"><thead><tr><th class="n">日幣</th><th class="n">台幣</th><th class="n">日幣</th><th class="n">台幣</th></tr></thead><tbody></tbody></table></div>
-</section>
 
-<section class="view" id="v-weather">
-  <h2>天氣</h2>
-  <p class="meta" id="wxst">天氣讀取中…</p>
-  <div class="card" id="wxnow"></div>
-  <h3 style="margin-top:18px">旅行這幾天</h3>
-  <div class="grid" id="wlist" style="margin-top:10px"></div>
-  <div class="card">
-    <h3>12 月中下旬的沖繩</h3>
-    <p>那霸 12 月中旬的平均氣溫大約 19°C，白天常在 21–23°C，早晚 15–17°C。雨不多，但<b>海風很冷</b>，體感比氣溫低。去北谷看夕陽或煙火、瀨長島看海時特別有感。</p>
-    <p><b>穿搭：</b>短袖＋薄長袖＋防風外套（或薄羽絨），長褲、好走的鞋。日出約 07:10，日落約 17:45。</p>
-    <p class="meta">天氣資料來源：Open-Meteo。預報最多看得到 16 天後。</p>
-  </div>
-</section>
+    <!-- Notification Toast -->
+    <div id="toast">已收到您的回覆，感謝您的祝福！</div>
 
-<section class="view" id="v-tax">
-  <h2>日本退稅新制（2026/11/1 起）</h2>
-  <div class="card" style="background:var(--deep);color:#fff">
-    <p style="margin:0;font-size:18px;font-weight:700">一句話：先付含稅價，出境時給海關確認，才把稅退給你。</p>
-    <p style="margin:8px 0 0;opacity:.9">以前是結帳時直接扣稅；現在是結帳時照付含稅價，回程在機場刷護照確認後才退。你們 12/18 入境，全程都適用新制。</p>
-  </div>
+    <script>
+        // Seat Data Configuration
+        // 可以在這裡新增／編輯賓客與桌號資料
+        const seatData = [
+            { name: "王大明", table: "男方親友 - 第 1 桌 (主桌)", desc: "舞台正前方" },
+            { name: "陳小美", table: "女方親友 - 第 2 桌", desc: "主桌左側 / 靠近入口" },
+            { name: "張三", table: "男方大學同學 - 第 5 桌", desc: "紅毯右側第二桌" },
+            { name: "李四", table: "女方國中同學 - 第 6 桌", desc: "紅毯左側第二桌" }
+        ];
 
-  <div class="grid">
-    <div class="card"><h3>新制跟以前哪裡不一樣</h3>
-      <table><thead><tr><th></th><th>以前</th><th>現在（新制）</th></tr></thead><tbody>
-      <tr><td><b>結帳</b></td><td>出示護照，直接付免稅價</td><td>出示護照，先付<b>含稅價</b></td></tr>
-      <tr><td><b>拿回稅金</b></td><td>結帳當下就省了</td><td>出境時海關確認後才退</td></tr>
-      <tr><td><b>藥妝食品</b></td><td>要裝特殊封袋</td><td>不用封袋，但<b>不能在日本拆開吃用</b></td></tr>
-      <tr><td><b>商品分類</b></td><td>一般品、消耗品分開算</td><td>不分類，合併計算</td></tr>
-      <tr><td><b>消耗品上限</b></td><td>¥500,000</td><td>取消上限</td></tr>
-      </tbody></table>
-    </div>
-    <div class="card"><h3>能不能退？三個門檻</h3>
-      <ul style="padding-left:20px;margin:6px 0">
-        <li><b>同一家店、同一天</b>，未稅金額合計 <b>¥5,000 以上</b>（有些購物中心的統一免稅櫃台，可以把同一天不同店家的金額合併）。</li>
-        <li>買的時候要帶<b>護照正本</b>。</li>
-        <li>購買後 <b>90 天內</b>完成出境時的海關確認（你們 12/22 就出境，沒問題）。</li>
-      </ul>
-    </div>
-  </div>
+        function searchSeat() {
+            const inputName = document.getElementById("guestNameInput").value.trim();
+            const resultDiv = document.getElementById("searchResult");
+            
+            if (inputName === "") {
+                resultDiv.classList.remove("active");
+                return;
+            }
 
-  <div class="card"><h3>買東西時怎麼做</h3>
-    <ol style="padding-left:22px;margin:6px 0">
-      <li>結帳時說「<b>免税でお願いします</b>」（麻煩辦免稅），給店員看護照。</li>
-      <li>先付含稅價。店員會幫你登錄購買紀錄，並問你<b>退款要退到哪裡</b>（信用卡、電子支付或店家指定的方式，各店不同），<b>當場問清楚</b>。</li>
-      <li>收據、免稅單據收好。<b>同一張收據的商品要全部帶上飛機</b>，少一件，整張收據都不能退。</li>
-      <li>藥妝、零食、伴手禮等消耗品<b>不要在日本拆開</b>。想在沖繩吃的，就不要辦免稅。</li>
-      <li>只能買自己帶得走的數量，不能另外寄回台灣。</li>
-    </ol>
-  </div>
+            const foundGuest = seatData.find(g => g.name.includes(inputName));
 
-  <div class="card"><h3>12/22 那霸機場這樣做</h3>
-    <ol style="padding-left:22px;margin:6px 0">
-      <li><b>先別託運！</b>到國際線 <b>3F 出發大廳 10 號門</b>附近的海關 KIOSK，刷護照。</li>
-      <li><b>綠燈</b>：完成，直接去航空公司櫃台託運。<b>紅燈</b>：帶著所有免稅商品到 <b>9 號門旁的海關櫃台</b>人工查驗，查完再託運。</li>
-      <li>也可以在安檢前的出境大廳 Wi-Fi 範圍內，用 <b>Visit Japan Web</b> 線上辦（那霸機場有開放）。</li>
-      <li>過安檢、出境後，如果選了領現金，到 <b>2F 管制區 42 號登機門旁的 Self Tax Refund 自助退稅機</b>（那霸機場官方公告的位置），06:00（部分機台 06:45）～21:30，扣未稅額 1.1%，不到 ¥100 的零頭會被捨去。選退信用卡的，就等款項入帳，通常 1～2 週。</li>
-    </ol>
-    <div class="warn">06:00 退房、08:30 起飛，時間不寬裕。託運前一定要先刷 KIOSK；如果被判紅燈，人工查驗可能要排隊。手續沒辦完就登機，或因此趕不上飛機，航空公司和海關都不會補償。</div>
-  </div>
+            if (foundGuest) {
+                document.getElementById("resultGuestName").innerText = foundGuest.name;
+                document.getElementById("resultTableName").innerText = foundGuest.table;
+                document.getElementById("resultTableDesc").innerText = foundGuest.desc;
+            } else {
+                document.getElementById("resultGuestName").innerText = inputName;
+                document.getElementById("resultTableName").innerText = "尚未查到座位資訊";
+                document.getElementById("resultTableDesc").innerText = "請確認名字是否輸入正確，或於宴客當天由現場招待引導您入座。";
+            }
+            resultDiv.classList.add("active");
+        }
 
-  <div class="grid">
-    <div class="card"><h3>大概能退多少？</h3>
-      <label for="taxin">含稅總價（日幣）</label>
-      <input id="taxin" type="number" inputmode="decimal" placeholder="例：16500">
-      <label for="taxk" style="margin-top:10px">商品類型</label>
-      <select id="taxk"><option value="10">一般商品（稅率 10%）</option><option value="8">食品、飲料（稅率 8%）</option></select>
-      <div style="margin-top:12px" class="big" id="taxout">¥0</div>
-      <p class="meta" id="taxmeta">輸入金額看看</p>
-    </div>
-    <div class="card"><h3>這次行程的退稅地點</h3>
-      <ul style="padding-left:20px;margin:6px 0">
-        <li><b>AEON 來客夢（12/19）</b>：紅標店家在店內辦；綠標區（超市、化妝品）先結帳，再帶收據＋商品＋護照到 1F 櫃台。</li>
-        <li><b>iias 豐崎（12/20）</b>：帶護照和當天收據到 2F 退稅櫃台統一辦（Bic Camera、AEON 有自己的櫃台）。</li>
-        <li><b>PARCO CITY（12/21）</b>：1F 綠區 GLOBAL TAX FREE 統一免稅櫃台，<b>17:00 前</b>去辦。</li>
-        <li><b>唐吉訶德、Bic Camera、DFS</b>：店內有免稅櫃台，結帳時跟店員說。</li>
-      </ul>
-    </div>
-  </div>
+        // Modal Logic for Seat Map
+        function openModal() {
+            document.getElementById("mapModal").classList.add("active");
+        }
 
+        function closeModal() {
+            document.getElementById("mapModal").classList.remove("active");
+        }
 
-  <h3 style="margin:24px 0 4px">退稅公司、手續費、退哪張卡</h3>
-  <p class="meta">2026/12/7 查詢整理。新制剛上路，費率和店家合作對象常在變，結帳時以店家給的單據、QR Code 頁面上寫的為準。手續費多半以未稅價計算。</p>
+        // Image Carousel Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
 
-  <div class="card"><h3>1. 有哪些退稅公司</h3>
-    <p class="meta">店家用哪一家，旅客不能選。沖繩常見的是這 6 家：</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>退稅公司</th><th>怎麼登記</th><th>那霸機場能領現金嗎</th><th>重點</th></tr></thead><tbody>
-    <tr><td><b>J-TaxRefund</b></td><td>掃收據 QR Code 開網頁，不用裝 App，購物後 180 天內登記</td><td>可以，<b>不用先註冊</b>，刷護照就能領</td><td>唐吉訶德、Bic Camera、藥妝店多用這家，很多 0% 手續費</td></tr>
-    <tr><td><b>Global Tax Free – Planet</b></td><td>掃 QR Code 開網頁</td><td>可以，但<b>要先註冊並選「領現金」</b></td><td>沖繩商場統一櫃台常用：AEON 來客夢、iias、PARCO CITY、ASHIBINAA</td></tr>
-    <tr><td><b>JPrefund</b>（Smart Detax）</td><td>掃 QR Code 開網頁，200 天內</td><td>可以，但<b>出境前要先註冊並選「機場領現金」</b></td><td>3COINS、阿卡將、HANDS 等；要拍護照和人臉</td></tr>
-    <tr><td><b>Global Blue</b></td><td>網頁或 App</td><td><b>不行</b>（那霸的機台不支援）</td><td>御菓子御殿、EDION 等；只能退卡，建議綁 JCB 卡</td></tr>
-    <tr><td><b>PIE VAT</b></td><td>要下載 App，在店裡拍照申請</td><td><b>不行</b>，沒有現金選項</td><td>mont-bell 部分分店</td></tr>
-    <tr><td><b>Ocean</b></td><td>網頁、LINE 小程式，錢先進虛擬錢包再申請提領</td><td>沒有</td><td>動漫周邊店（安利美特）等，提領另收費</td></tr>
-    </tbody></table></div>
-  </div>
+        function setSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
 
-  <div class="card"><h3>2. 退稅步驟：到底要不要先註冊？</h3>
-    <p><b>出發前不用先註冊。</b>帳號要等有購物紀錄才能驗證護照，在家先辦也辦不完。需要做的是：</p>
-    <ol style="padding-left:22px;margin:6px 0">
-      <li><b>結帳時</b>：說「免税でお願いします」，給護照，付含稅價。店員會給你收據和退稅單（上面有 QR Code、寫著是哪家退稅公司）。</li>
-      <li><b>當天回飯店掃 QR Code 登記</b>（建議別拖到機場）：選退款方式。選信用卡要輸入卡號、到期日、背面 3 碼安全碼，有的還會試刷、傳簡訊驗證，<b>台灣手機號碼要能收簡訊</b>。Global Blue 不用安全碼。</li>
-      <li><b>想領現金的</b>：J-TaxRefund 什麼都不用做；Planet、JPrefund 一定要先登記並選「機場領現金」，不然到機台領不到。</li>
-      <li><b>12/22 機場</b>：託運前先刷海關 KIOSK（3F 10 號門）→ 綠燈就託運 → 出境後要領現金的去 2F 退稅機。</li>
-      <li><b>退卡的</b>：海關確認後約 1～2 週入帳。沒收到要找店家或退稅公司，不是找海關。</li>
-    </ol>
-    <p class="meta">安全小技巧：綁卡完成後，可以用銀行 App 關掉海外交易，退款屬於「退款交易」，網友回報關掉後一樣收得到（玉山、富邦、台新、永豐、國泰世華、星展都有人回報成功）。</p>
-  </div>
+        setInterval(() => {
+            let nextSlide = (currentSlide + 1) % slides.length;
+            setSlide(nextSlide);
+        }, 4000);
 
-  <div class="card"><h3>3. 退現金還是退信用卡？</h3>
-    <div class="scroll"><table><thead><tr><th></th><th>機場領現金</th><th>退信用卡</th></tr></thead><tbody>
-    <tr><td><b>額外費用</b></td><td>機台再扣未稅額 <b>1.1%</b>，不到 ¥100 的零頭捨去，店家不會幫你吸收</td><td>匯差（Visa 約 0.8–1.2%、JCB 約 0.4–0.8%、Mastercard 幾乎沒有）；有的銀行不退當初 1.5% 海外手續費，也可能倒扣回饋</td></tr>
-    <tr><td><b>適用</b></td><td>J-TaxRefund 直接可以；Planet、JPrefund 要先選；Global Blue、PIE VAT 不行</td><td>每家都可以</td></tr>
-    <tr><td><b>什麼時候拿到</b></td><td>出境後當場</td><td>1～2 週</td></tr>
-    <tr><td><b>缺點</b></td><td>早班機要排隊；你們 08:30 起飛，06:00 開門，時間有點趕</td><td>要輸入卡片資料、收簡訊</td></tr>
-    </tbody></table></div>
-    <p><b>建議：大部分退信用卡</b>，選<b>日圓（JPY）</b>入帳，不要選台幣（會被用比較差的匯率換算，損失 3–5%）。小額（例如 ¥1,000 以下）而且是 J-TaxRefund 的，領現金也可以，省得輸入卡片。</p>
-  </div>
+        // Countdown Timer Logic
+        const weddingDate = new Date('2027-03-13T12:00:00').getTime();
 
-  <div class="card"><h3>4 &amp; 5. 你會去的店：用哪家、手續費多少</h3>
-    <div class="scroll"><table class="stack"><thead><tr><th>店家（行程日）</th><th>退稅公司</th><th>手續費</th><th>確認程度</th></tr></thead><tbody>
-    <tr><td>唐吉訶德（12/19、12/20、12/21）</td><td>J-TaxRefund</td><td>0%（Visa 小額費用也由唐吉訶德吸收）</td><td>官方</td></tr>
-    <tr><td>Bic Camera（國際通、iias 內）</td><td>J-TaxRefund</td><td>退卡 0%，領現金另付</td><td>媒體</td></tr>
-    <tr><td>大國藥妝、SUNDRUG、札幌藥妝</td><td>J-TaxRefund</td><td>0%</td><td>媒體／網友</td></tr>
-    <tr><td>松本清（PARCO CITY 1F）</td><td>J-TaxRefund</td><td>0.33%</td><td>網友</td></tr>
-    <tr><td>山田電機（12/21）</td><td>J-TaxRefund</td><td>LABI 系列 0%，那霸本店待確認</td><td>待確認</td></tr>
-    <tr><td>UNIQLO、GU</td><td>J-TaxRefund</td><td>約 1%（退稅額的 10%）</td><td>官方</td></tr>
-    <tr><td>寶可夢中心（AEON 來客夢）</td><td>J-TaxRefund</td><td>1.5%</td><td>網友</td></tr>
-    <tr><td>AEON 來客夢 1F 統一櫃台（12/19）</td><td>Planet（網友也有說是 JPrefund）</td><td>1.5%</td><td>說法不一</td></tr>
-    <tr><td>AEON STYLE 2F（收據印 AEON 的）</td><td>J-TaxRefund</td><td>1.5%</td><td>網友</td></tr>
-    <tr><td>iias 豐崎 2F 統一櫃台（12/20）</td><td>Planet</td><td>未公布</td><td>待確認</td></tr>
-    <tr><td>ASHIBINAA 2F 統一櫃台（12/20）</td><td>Planet</td><td>2.5%，只能當天辦、20:00 關</td><td>網友</td></tr>
-    <tr><td>PARCO CITY 1F 綠區統一櫃台（12/21）</td><td>Planet</td><td>2.5%</td><td>網友</td></tr>
-    <tr><td>阿卡將（PARCO CITY 2F）</td><td>JPrefund</td><td>1.1%（含稅價）</td><td>網友</td></tr>
-    <tr><td>3COINS、HANDS（PARCO CITY）</td><td>JPrefund</td><td>0.5%（小額可能是固定 ¥320）</td><td>網友</td></tr>
-    <tr><td>EDION（PARCO CITY 1F）</td><td>Global Blue</td><td>每筆 ¥210</td><td>媒體</td></tr>
-    <tr><td>御菓子御殿</td><td>Global Blue</td><td>約 1.8%</td><td>單一網友</td></tr>
-    <tr><td>mont-bell</td><td>PIE VAT（商場內可能改用商場的）</td><td>2–3%</td><td>網友</td></tr>
-    <tr><td>DFS 沖繩</td><td>不是退稅，是「沖繩特定免稅店」</td><td>免的是進口關稅，消費稅照付；每人 ¥20 萬上限，購物前到服務台出示護照和機票領卡</td><td>官方規定</td></tr>
-    <tr><td>San-A、Birthday、Calbee+ 等</td><td>查不到</td><td>—</td><td>結帳時看退稅單</td></tr>
-    </tbody></table></div>
-    <p class="meta">實用判斷法：同樣東西兩家都有賣，優先在 <b>0% 的店（唐吉訶德、Bic、大國）</b>買；商場統一櫃台（2.5%）適合小店湊滿 ¥5,000。</p>
-  </div>
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = weddingDate - now;
 
-  <div class="card"><h3>6. 退哪張信用卡比較划算？（以你的 4 張卡來看）</h3>
-    <p>重點是把「<b>付款的卡</b>」和「<b>收退稅的卡</b>」分開想：結帳刷回饋最高的卡，退稅款可以退到另一張卡（要是本人的卡）。收退稅的卡要看三件事：刷退時退不退 1.5% 海外手續費、會不會倒扣回饋、匯率好不好。</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>卡片</th><th>刷退退不退 1.5% 手續費</th><th>適不適合收退稅</th></tr></thead><tbody>
-    <tr><td><b>富邦 J 卡</b>（JCB）</td><td>富邦 Visa、Mastercard、JCB 都全退</td><td><b>最推薦。</b>JCB 匯差小，Global Blue 退 JCB 會直接退日圓、不被強制換台幣</td></tr>
-    <tr><td><b>國泰 CUBE</b></td><td>國泰世華不論卡別都全退</td><td><b>第二推薦</b>，可以當備用</td></tr>
-    <tr><td><b>台新 Richart</b></td><td>台新 2025/10 起刷退<b>不退</b>手續費</td><td>不建議收退稅；適合拿來刷卡付款</td></tr>
-    <tr><td><b>聯邦吉鶴卡</b></td><td>聯邦<b>通常不退</b>（依卡別、個案）</td><td>不建議收退稅；適合拿來刷卡付款</td></tr>
-    </tbody></table></div>
-    <ul style="padding-left:20px;margin:8px 0">
-      <li><b>所有退稅公司統一綁同一張卡</b>（例如 J 卡），卡片資料不會散在各家平台，對帳也方便。</li>
-      <li>退款幣別一律選<b>日圓</b>。</li>
-      <li>Visa 卡經 J-TaxRefund 退未滿 ¥2,000 會被扣 0.7 美元（約 ¥110），J 卡是 JCB，不受影響。</li>
-      <li>銀行把退稅當「刷退」，<b>收款那張卡可能被倒扣回饋</b>，各銀行算法不同，退到哪張都有可能，出發前可以打客服確認。</li>
-      <li>商務卡（卡面有 Business）可能被店家拒絕辦免稅，結帳別用。</li>
-    </ul>
-    <p class="meta">以上是依各銀行公開條款和網友實測整理，不是理財建議；銀行權益常改，以發卡行最新公告為準。</p>
-  </div>
-  <p class="meta">資料來源：<a href="https://linshibi.com/?p=53059">林氏璧 退稅公司與手續費整理</a>、<a href="https://linshibi.com/?p=48616">林氏璧 免稅新制說明</a>、<a href="https://wellstsai.com/single-page-conclusion/japan-tax-refund-2026.html">日本退稅新制懶人包</a>、<a href="https://www.beurlife.com/2026/11/japan_tax_refund_fee.html">比爾的生活 退稅手續費整理</a>、<a href="https://jpwalk.net/japan-guide/okinawa-taxfree/">沖繩退稅攻略</a>、<a href="https://news.nextapple.com/eattravel/20261206/9010F9A4BC961B96CE684E06422BE851">壹蘋 退稅到信用卡注意事項</a>、<a href="https://uptogo.com.tw/?p=340034">各銀行刷退手續費整理</a>、<a href="https://www.ctee.com.tw/news/20251115700090-439901">工商時報 台新刷退條款</a>。</p>
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
 
-  <div class="card"><h3>退稅失敗的常見原因</h3>
-    <ul style="padding-left:20px;margin:6px 0">
-      <li>同一張收據的東西沒全部帶到機場（例如已經送人、吃掉了）。</li>
-      <li>藥妝、零食在日本拆開用了。</li>
-      <li>先託運才想到要刷 KIOSK，結果被判紅燈，行李拿不回來檢查。</li>
-      <li>太晚到機場，手續做到一半就得登機。</li>
-    </ul>
-    <p class="meta">如果有東西已經用掉或不見了，不要刷 KIOSK，直接到海關櫃台跟人員說明。</p>
-    <p class="meta">資料來源：<a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html">日本觀光廳 消費稅免稅制度（リファンド方式）</a>、<a href="https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002.htm">國稅廳 リファンド方式特設頁</a>。各店退款方式與手續費不同，以店家說明為準。</p>
-  </div>
-</section>
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+            }
+        }
 
-<section class="view" id="v-coupon">
-  <h2>優惠券</h2>
-  <div class="card" style="background:var(--deep);color:#fff">
-    <p style="margin:0;font-size:18px;font-weight:700">結帳前先出示優惠券條碼＋護照，折扣和退稅可以一起用。</p>
-    <p style="margin:8px 0 0;opacity:.9">優惠券折的是「另外的折扣」，跟退稅不衝突。出發前把條碼截圖存進手機相簿，店裡網路不穩也拿得出來。</p>
-  </div>
-  <div class="card"><h3>我的優惠券圖</h3>
-    <p class="meta">把優惠券條碼截圖加進來，結帳時直接打開給店員掃。圖片只存在這支手機，沒網路也看得到；國修要用的話，在他手機上也加一次。點圖片會全螢幕放大。</p>
-    <label class="btn pri" style="display:inline-flex;align-items:center;color:#fff;margin:0;cursor:pointer">＋ 加入優惠券截圖<input id="cpin" type="file" accept="image/*" multiple style="display:none"></label>
-    <span class="status" id="cpst"></span>
-    <div class="grid" id="cplist" style="margin-top:12px"></div>
-  </div>
-  <div id="cpfull" style="display:none;position:fixed;inset:0;z-index:20;background:#fff;align-items:center;justify-content:center;padding:12px" role="dialog" aria-label="優惠券全螢幕">
-    <img id="cpfullimg" alt="優惠券" style="max-width:100%;max-height:100%;object-fit:contain">
-    <button class="btn" id="cpclose" style="position:fixed;top:12px;right:12px">關閉</button>
-  </div>
-  <div class="card"><h3>你行程會經過、旅行期間還有效的券</h3>
-    <p class="meta">整理自你文件裡的折價券網址（sainteat 日本優惠券整理，依頁面寫的期限）。新制上路後折扣條件可能改，以條碼頁或店員說明為準。</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>店家</th><th>額外折扣</th><th>門檻</th><th>期限</th><th>你哪天會去</th></tr></thead><tbody>
-    <tr><td><b>唐吉訶德</b></td><td>未稅金額再折 5% 或 7%</td><td>滿 ¥10,000</td><td>2026/12/31 ✓</td><td>12/19 晚、12/20 壺川、12/21 晚</td></tr>
-    <tr><td><b>山田電機</b></td><td>再折 3% 或 7%</td><td>滿 ¥5,500</td><td>2026/12/31 ✓</td><td>12/21 新都心</td></tr>
-    <tr><td><b>松本清</b></td><td>依金額再折 3%、5% 或 7%</td><td>滿 ¥5,000</td><td>2027/3/31 ✓</td><td>12/21 PARCO CITY 1F</td></tr>
-    <tr><td><b>札幌藥妝</b></td><td>再折 5%～7%（各網站寫的不同）</td><td>滿 ¥5,000</td><td>✓</td><td>12/20 iias 1F</td></tr>
-    <tr><td><b>SUNDRUG</b></td><td>含稅滿 ¥1 萬 +3%、滿 ¥3 萬 +5%、滿 ¥5 萬 +7%；部分藥品化妝品不適用</td><td>含稅 ¥10,000</td><td>沒有期限 ✓</td><td>看到再用</td></tr>
-    <tr><td><b>Cocokara Fine</b></td><td>依金額再折 3%、5% 或 7%</td><td>滿 ¥10,000</td><td>2027/3/31 ✓</td><td>看到再用</td></tr>
-    <tr><td><b>Bic Camera</b></td><td>家電、玩具 +7%；藥妝、食品、日用品 +5%；清酒 +3%（Apple、遊戲機等除外）</td><td>未稅 ¥5,000</td><td>新版到 2027/4/30 ✓（舊條碼已過期，用新的）</td><td>國際通、12/19 來客夢、12/20 iias</td></tr>
-    <tr><td><b>EDION</b></td><td>電器再折最多 7%</td><td>滿 ¥5,500</td><td>新版到 2026/12/31 ✓</td><td>那霸 Main Place 店有標示適用；PARCO CITY 店沒標，結帳前問</td></tr>
-    </tbody></table></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn pri" style="text-decoration:none" href="https://sainteat.tw/japan-coupon/" target="_blank" rel="noopener">優惠券總整理 ↗</a><a class="btn" style="text-decoration:none" href="https://livejapan.com/public/operation/coupon/biccamera/zh-tw.html" target="_blank" rel="noopener">Bic Camera 券 ↗</a><a class="btn" style="text-decoration:none" href="https://matcha-jp.com/tw/coupon/79" target="_blank" rel="noopener">SUNDRUG 券 ↗</a></div>
-    <p class="meta">有些官方掃碼券要連網開啟頁面出示，截圖可能不能用；店裡網路不穩的話，先開好頁面再去結帳。</p>
-  </div>
-  <div class="card"><h3>其他優惠</h3>
-    <ul style="padding-left:20px;margin:6px 0">
-      <li><b>AEON 來客夢 1F 遊客中心（12/19）</b>：一到先去，出示護照和優惠券 QR Code，換「滿額折 ¥500」購物券或小禮物二選一，每人一次，你們兩人可以各換一張。</li>
-      <li><b>注意</b>：網路上常見的「AEON 全國 95 折券」<b>沖繩不能用</b>（只限本州、四國）。</li>
-      <li><b>DFS 沖繩</b>：先到 1F 拿 9 折券再逛（你的筆記）。</li>
-      <li><b>HOKA（SPORTS DEPO 天久店）</b>：結帳前出示 Alpen 電子優惠券＋護照（Threads 網友推薦）。</li>
-      <li><b>日本優惠券 APP（coupon.jp）</b>：整合 40 多家店的優惠券，還有新制退稅專區（<a href="https://www.threads.com/@coupon.jp/post/DfE_EumiZQF" target="_blank" rel="noopener">Threads 貼文</a>）。</li>
-      <li><b>唐吉訶德電子券</b>：Threads 好幾篇都提醒結帳前出示，不影響退稅（<a href="https://www.threads.com/@lingliu809/post/Df6QQ3XmVI4" target="_blank" rel="noopener">貼文 1</a>、<a href="https://www.threads.com/@donkidonki7788/post/Df1ztPWmqJ-" target="_blank" rel="noopener">貼文 2</a>）。</li>
-      <li><b>唐吉訶德 壺川店停車</b>：消費 ¥1,000 可以折抵停車費。</li>
-    </ul>
-  </div>
-  <div class="card"><h3>你傳來的優惠券貼文</h3>
-    <p class="meta">這則貼文的內容還沒整理進來（Threads 不讓網頁直接讀取）。可以先點開看，或把截圖傳給 Claude 補上。</p>
-    <a class="btn" style="text-decoration:none" href="https://www.threads.com/share/BAeecqLqxy" target="_blank" rel="noopener">打開 Threads 貼文 ↗</a>
-  </div>
-</section>
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
 
-<section class="view" id="v-money">
-  <h2>記帳</h2>
-  <p class="status" id="syncst" style="font-size:15px;font-weight:700">還沒連上 Google 試算表，記帳先存在這台手機。</p>
-  <div class="card">
-    <div class="kpi" id="kpi"></div>
-  </div>
-  <div class="card">
-    <h3 style="margin-bottom:10px">新增一筆</h3>
-    <form id="ef" class="form">
-      <div><label for="ed">日期</label><select id="ed"></select></div>
-      <div style="grid-column:span 2"><label for="en">項目</label><input id="en" required placeholder="例：燒肉五苑晚餐"></div>
-      <div><label for="ea">金額（日幣）</label><input id="ea" type="number" inputmode="decimal" required placeholder="¥"></div>
-      <div><label for="ec">分類</label><select id="ec"></select></div>
-      <div><label for="ep">付款方式</label><select id="ep"><option>現金</option><option>Richart</option><option>CUBE</option><option>吉鶴卡</option><option>J卡</option><option>LINE Pay</option><option>IC卡</option><option>其他</option></select></div>
-      <div><label for="ew">誰付的</label><select id="ew"></select></div>
-      <div><label for="es">分攤</label><select id="es"><option value="split">兩人平分</option><option value="own">只算付款人</option></select></div>
-      <div style="align-self:end"><button class="btn pri" style="width:100%">記下來</button></div>
-    </form>
-    <p class="meta" id="ehint">NT$ 換算用「匯率換算」頁設定的匯率。</p>
-  </div>
-  <div class="grid">
-    <div class="card"><h3>每天花多少</h3><div id="byday"></div></div>
-    <div class="card"><h3>花在哪裡</h3><div id="bycat"></div></div>
-  </div>
-  <div class="card"><h3>分帳結算</h3><div id="settle"></div>
-    <details><summary>改旅伴名字</summary><div class="form"><div><label for="n0">旅伴 1</label><input id="n0"></div><div><label for="n1">旅伴 2</label><input id="n1"></div><div style="align-self:end"><button class="btn" id="nsave">儲存</button></div></div></details>
-  </div>
-  <details class="card"><summary>Google 試算表設定（已設定好，通常不用動）</summary>
-    <p class="meta">把 Apps Script 給你的「網頁應用程式網址」貼在這裡，記帳和清單就會存到試算表，兩人都看得到同一份。</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="surl" placeholder="https://script.google.com/macros/s/.../exec" aria-label="Apps Script 網址"><button class="btn pri" id="ssave">連線</button><button class="btn" id="sreload">重新整理</button></div>
-    <p class="meta" style="margin-top:10px">設定好之後，按下面按鈕複製「分享連結」傳給國修，他打開就會自動連到同一份試算表。</p>
-    <button class="btn" id="scopy">複製分享連結</button> <span class="status" id="scopyst"></span>
-  </details>
-  <div class="card"><h3>明細</h3><div class="scroll"><table id="etab"><thead><tr><th>日期</th><th>項目</th><th>分類</th><th>付款</th><th class="n">日幣</th><th class="n">台幣</th><th></th></tr></thead><tbody></tbody></table></div><p class="meta" id="empty">還沒有記錄。上面輸入第一筆吧。</p></div>
-</section>
-
-<section class="view" id="v-buy">
-  <h2>代購</h2>
-  <p class="status" id="buyst" style="font-size:15px;font-weight:700"></p>
-  <div class="card"><div class="kpi" id="bkpi"></div></div>
-  <details class="card"><summary>報價設定：<span id="bsetsum"></span></summary>
-    <div class="form" style="margin-top:8px">
-      <div><label for="qrate">報價匯率（含稅價 ×）</label><input id="qrate" type="number" step="0.001" inputmode="decimal"></div>
-      <div><label for="qcig">菸 加價 %</label><input id="qcig" type="number" step="1" inputmode="decimal"></div>
-      <div style="align-self:end"><button class="btn" type="button" id="qsave">儲存設定</button></div>
-    </div>
-    <p class="meta">報價＝含稅單價 × 報價匯率（菸再加上加價 %），四捨五入到元。「賺多少」的成本用「匯率換算」頁的匯率換算，想算準一點，可以在那頁填台灣銀行的「現金賣出」或你的刷卡匯率。</p>
-  </details>
-  <div class="card">
-    <h3 style="margin-bottom:10px" id="bftitle">新增代購</h3>
-    <form id="bf" class="form">
-      <div><label for="bwho">訂購人</label><input id="bwho" required list="bwholist" placeholder="例：小美"><datalist id="bwholist"></datalist></div>
-      <div><label for="bsrc">訂購來源</label><input id="bsrc" list="bsrclist" placeholder="Threads、FB…"><datalist id="bsrclist"><option value="Threads"><option value="FB"><option value="IG"><option value="LINE"><option value="朋友"><option value="家人"></datalist></div>
-      <div style="grid-column:span 2"><label for="bitem">商品</label><input id="bitem" required placeholder="例：曬黑娃娃 吊飾"></div>
-      <div><label for="bkind">類型</label><select id="bkind"><option value="g">一般商品（稅 10%）</option><option value="f">食品飲料（稅 8%）</option><option value="c">菸（稅 10%，加價）</option></select></div>
-      <div><label for="bqty">數量</label><input id="bqty" type="number" inputmode="numeric" min="1" value="1"></div>
-      <div><label for="bprice">含稅單價（日幣）</label><input id="bprice" type="number" inputmode="decimal" placeholder="標價含稅"></div>
-      <div><label for="bpre">未稅單價（日幣）</label><input id="bpre" type="number" inputmode="decimal" placeholder="填一個就會自動算另一個"></div>
-      <div><label for="bx">含稅價 × <span id="bxr">0.24</span>（台幣）</label><input id="bx" readonly tabindex="-1" style="background:var(--card)"></div>
-      <div><label for="bquote">報價單價（台幣）</label><input id="bquote" type="number" inputmode="decimal" placeholder="自動帶入，可以改"></div>
-      <div><label for="bshop">哪裡買</label><input id="bshop" placeholder="例：Bic Camera"></div>
-      <div><label for="bpay">付款方式</label><select id="bpay"><option>現金</option><option>Richart</option><option>CUBE</option><option>吉鶴卡</option><option>J卡</option><option>LINE Pay</option><option>IC卡</option><option>其他</option></select></div>
-      <div><label for="btf">有沒有辦免稅</label><select id="btf"><option value="0">沒有辦免稅</option><option value="1">有辦免稅（會退稅）</option></select></div>
-      <div><label for="bstat">狀態</label><select id="bstat"><option>待買</option><option>已買到</option><option>買不到</option><option>已交貨</option></select></div>
-      <div style="grid-column:span 2"><label for="bnote">備註</label><input id="bnote" placeholder="例：要粉紅色"></div>
-      <div style="grid-column:1/-1" class="card" id="bprev"></div>
-      <div style="align-self:end;display:flex;gap:8px"><button class="btn pri" style="flex:1" id="bsave">新增</button><button class="btn" type="button" id="bcancel" style="display:none">取消</button></div>
-    </form>
-  </div>
-  <div class="filters" id="bfil"></div>
-  <div id="blist"></div>
-</section>
-
-<section class="view" id="v-want">
-  <h2>想買的東西</h2>
-  <p class="status" id="wantst" style="font-size:15px;font-weight:700"></p>
-  <div class="card"><div class="kpi" id="wkpi"></div></div>
-  <div class="card">
-    <h3 style="margin-bottom:10px" id="wftitle">新增想買的東西</h3>
-    <form id="wf" class="form">
-      <div style="grid-column:span 2"><label for="witem">想買的東西</label><input id="witem" required placeholder="例：tutuanna 襪子"></div>
-      <div><label for="wfor">買給誰</label><input id="wfor" list="wforlist" value="自己"><datalist id="wforlist"><option value="自己"><option value="國修"><option value="媽媽"><option value="爸爸"><option value="家人"><option value="朋友"></datalist></div>
-      <div><label for="wch">購買通路</label><input id="wch" list="wchlist" placeholder="例：AEON 那霸 2F"><datalist id="wchlist"><option value="唐吉訶德"><option value="Bic Camera"><option value="AEON 來客夢"><option value="iias 豐崎"><option value="PARCO CITY"><option value="DFS"><option value="國際通"><option value="機場"><option value="超市"><option value="藥妝店"></datalist></div>
-      <div><label for="wkind">類型</label><select id="wkind"><option value="g">一般商品（稅 10%）</option><option value="f">食品飲料（稅 8%）</option></select></div>
-      <div><label for="wqty">數量</label><input id="wqty" type="number" inputmode="numeric" min="1" value="1"></div>
-      <div><label for="wprice">含稅單價（日幣）</label><input id="wprice" type="number" inputmode="decimal" placeholder="標價含稅"></div>
-      <div><label for="wpre">未稅單價（日幣）</label><input id="wpre" type="number" inputmode="decimal" placeholder="填一個就會自動算另一個"></div>
-      <div><label for="wpay">付款方式</label><select id="wpay"><option>現金</option><option>Richart</option><option>CUBE</option><option>吉鶴卡</option><option>J卡</option><option>LINE Pay</option><option>IC卡</option><option>其他</option></select></div>
-      <div style="grid-column:span 2"><label for="wnote">備註</label><input id="wnote" placeholder="例：要 M 號"></div>
-      <div style="align-self:end;display:flex;gap:8px"><button class="btn pri" style="flex:1" id="wsave">新增</button><button class="btn" type="button" id="wcancel" style="display:none">取消</button></div>
-    </form>
-    <p class="meta">價錢不知道可以先空白，買到再按「修改」補上。勾「已買」不會自動記進「記帳」，要算進兩人分帳的話，記帳頁再記一筆。</p>
-  </div>
-  <div class="filters" id="wfil"></div>
-  <div id="wlist2"></div>
-</section>
-
-<section class="view" id="v-lists">
-  <h2>清單</h2>
-  <div class="grid">
-    <div class="card"><h3>出發前準備</h3><ul class="chk" id="prep"></ul></div>
-    <div class="card"><h3>想買的東西</h3><p>已經搬到「<a href="#want">想買</a>」分頁，可以填買給誰、通路、價錢和付款方式。</p></div>
-  </div>
-</section>
-
-<section class="view" id="v-info">
-  <h2>實用資訊</h2>
-  <div class="card" style="background:var(--deep);color:#fff">
-    <p style="margin:0 0 6px;opacity:.85">給計程車司機看・飯店</p>
-    <div class="jp">アルモントホテル那覇県庁前</div>
-    <div class="jp" style="font-size:clamp(20px,5vw,28px)">沖縄県那覇市久茂地1-3-5</div>
-    <p style="margin:6px 0 0">TEL 098-866-3811・MapCode 33156138</p>
-  </div>
-  <div class="grid" id="ilist"></div>
-</section>
-</main>
-
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const mapA=q=>q?` <a class="map" href="${gm(q)}" target="_blank" rel="noopener">地圖 ↗</a>`:'';
-const LS={get(k,d){try{const v=localStorage.getItem('oki_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('oki_'+k,JSON.stringify(v))}catch(e){}}};
-const pad=n=>String(n).padStart(2,'0');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-
-/* ===== 行程 ===== */
-const K={fly:['✈ 航班',''],car:['車','car'],eat:['吃','eat'],shop:['逛','shop'],spot:['玩','spot'],stay:['住','']};
-const DAYS=[
-{d:'2026-12-18',l:'12/18 五',t:'抵達沖繩與夜宵',area:'那霸',
- warn:'飯店官網寫 Check-in 到 23:00，你們 23:00 才從機場出發，請先寫信或打電話告訴飯店會晚到。這晚還沒有車：搭ゆいレール（單軌電車）那覇空港→県庁前約 13 分鐘、¥270（末班約 23:30），或搭計程車約 ¥2,000。',
- it:[['19:40','22:10','fly','NU308 桃園機場 T2 → 那霸機場','日本跨洋航空（JTA）・2 位旅客'],
- ['22:10','23:00','stay','入境、領行李','入境前先在 Visit Japan Web 填好資料，準備 QR Code'],
- ['23:00','','car','前往飯店','ゆいレール或計程車（見上方提醒）','mv'],
- ['23:00','','stay','縣廳前阿爾蒙特飯店 Check-in','久茂地1-3-5・TEL 098-866-3811','','Almont Hotel Naha Kenchomae'],
- ['23:30','','eat','ラーメンちゃんや 拉麵','車海老高湯拉麵・週五營業到 05:00・牧志1-2-30','','ラーメンちゃんや 那覇市牧志1-2-30'],
- ['','','eat','鶴龜合戰居酒屋 海の幸と山の幸','高 CP 生魚片拼盤、串燒・久茂地3-11-22（營業時間待確認）','','那覇市久茂地3-11-22 居酒屋']]},
-{d:'2026-12-19',l:'12/19 六',t:'北部與中部海線之旅',area:'北谷・名護',
- warn:'今天第一天開車：08:30 Holiday Rent a Car 送車到飯店。燒肉五苑週六晚上務必先線上訂位。',
- it:[['08:30','','car','Holiday Rent a Car 送車到飯店','帶護照、台灣駕照正本、日文譯本','','Almont Hotel Naha Kenchomae'],
- ['09:00','09:35','car','飯店 → CAMEL 早餐（北谷店）','約 35 分鐘','mv'],
- ['09:35','10:25','eat','CAMEL 早午餐（北谷店）','往名護、星巴克的路上順路','','CAMEL 北谷'],
- ['10:25','11:15','car','北谷 → 許田休息站','約 50 分鐘','mv'],
- ['11:15','11:45','shop','道の駅許田','現炸三矢沙翁（開口笑）、沖繩天婦羅、黑糖零食','','道の駅許田'],
- ['11:45','12:00','car','→ 星巴克 名護21世紀之森公園店','約 15 分鐘','mv'],
- ['12:00','12:55','spot','星巴克 名護21世紀之森公園店','喝咖啡、海灘散步拍照','','スターバックス 名護21世紀の森公園店'],
- ['12:55','13:50','car','名護 → 泡瀬','約 55 分鐘','mv'],
- ['13:50','14:50','eat','午餐：グルメ回転寿司市場 泡瀬店','週三公休','','グルメ回転寿司市場 泡瀬店'],
- ['14:50','15:05','car','→ AEON MALL 沖繩來客夢','約 15 分鐘','mv'],
- ['15:05','16:45','shop','AEON MALL Okinawa Rycom','約 1 小時 40 分・樓層見「景點・逛街」','','イオンモール沖縄ライカム'],
- ['16:45','17:05','car','→ Seria メイクマン美浜店（美國村旁）','約 20 分鐘・附近的 Birthday 買米餅','mv','Seria メイクマン美浜店'],
- ['17:05','18:15','spot','美國村逛街、海邊看夕陽','日落約 17:45，17:30 先到海邊','','美浜アメリカンビレッジ'],
- ['18:15','19:45','eat','晚餐：燒肉五苑（北谷店）','週六務必先線上訂位','','焼肉五苑 北谷店'],
- ['20:00','20:10','spot','美國村海邊看煙火','19:50 前走到 Depot Island 海濱步道。2026 年週六煙火官方只公布到 9 月，12 月有沒有放還不確定，當天下午看北谷町 IG @chatan_do','','デポアイランド シーサイドビル'],
- ['20:15','21:00','shop','超市採買：San-A Hamby Town 或 Fresh Plaza Union 北谷店','','','ユニオン 北谷店'],
- ['21:00','21:40','car','返回那霸飯店','約 40 分鐘・飯店停車 ¥1,100／晚，先到先停','mv'],
- ['21:40','','shop','國際通深夜藥妝、宵夜','走路 3 分鐘到國際通（唐吉訶德）','','ドン・キホーテ 国際通り店']]},
-{d:'2026-12-20',l:'12/20 日',t:'南部海景與購物之旅',area:'那霸・糸滿・豐見城',
- warn:'沖繩魚屋直營食堂的週日營業時間我查不到，出發前請在 Google 地圖確認。',
- it:[['08:30','09:30','eat','飯店早餐','自助早餐約 ¥1,650／人'],
- ['09:30','09:55','car','→ 西來院達摩寺（首里）','約 25 分鐘','mv'],
- ['09:55','10:35','spot','西來院達摩寺','參拜、買達摩御守、拍照','','西来院 達磨寺'],
- ['10:35','11:00','car','→ 奧武山公園 沖宮','約 25 分鐘','mv'],
- ['11:00','12:00','spot','沖宮參拜＋MEGA 唐吉訶德壺川店','先參拜再採買，戰利品直接放車上；唐吉訶德抓 45–50 分鐘。沖宮社務所 09:00–17:00','','沖宮 那覇市奥武山町44'],
- ['12:00','12:25','car','壺川 → 糸滿','約 25 分鐘','mv'],
- ['12:25','13:30','eat','午餐：沖繩魚屋直營食堂','生魚片丼、海膽焗烤龍蝦、魚湯','','沖縄の魚屋直営食堂 糸満'],
- ['13:30','13:40','car','→ iias 豐崎／ASHIBINAA Outlet','約 8 分鐘・兩邊在斜對面，停一次車走路逛','mv'],
- ['13:40','16:20','shop','iias 豐崎／ASHIBINAA Outlet','iias 退稅櫃台在 2F','','iias沖縄豊崎'],
- ['16:20','16:35','car','→ 瀨長島','約 12 分鐘','mv'],
- ['16:35','17:50','spot','瀨長島 Umikaji Terrace','幸福鬆餅、看海、夕陽（約 17:45）','','瀬長島ウミカジテラス'],
- ['17:50','18:05','car','→ AEON 那霸店（小祿站）','約 12 分鐘・停 AEON 停車場，購物可折抵','mv'],
- ['18:05','18:45','shop','AEON 那霸店','tutuanna 襪子在 2F、超市補貨','','イオン那覇店'],
- ['18:45','19:45','eat','晚餐：豚とん亭 小禄駅前店 或 沖縄とんかつ食堂 しまぶた屋','二選一・豚とん亭在 AEON 正對面','','豚とん亭 小禄駅前店'],
- ['19:45','20:00','car','返回飯店','約 12 分鐘','mv']],
- tip:'順路拍照可選：知念岬公園、奧武島、木綿原海灘（都在南部東側，要多開 30–40 分鐘，時間夠再去）。'},
-{d:'2026-12-21',l:'12/21 一',t:'那霸市區文青與購物日',area:'那霸・浦添',
- warn:'今天 19:30 在飯店還車。還車前加滿油（說「レギュラー満タン」），收據留著。',
- it:[['08:55','09:50','eat','早餐：甘味處 萬丸（泉崎店）或 旅の終わりの朝ごはん（美栄橋本店）','二選一・萬丸點飲料送吐司＋水煮蛋／紅豆泥；旅の終わり 08:00–13:00，烤飯糰定食配山椒粉、阿古豬定食附小火鍋','','旅の終わりの朝ごはん 美栄橋本店'],
- ['09:50','10:05','car','→ 世豐商店','約 12–15 分鐘','mv'],
- ['10:05','10:45','shop','世豐商店','沖繩黑糖、雪鹽、伴手禮','','世豊商店 那覇'],
- ['10:45','11:00','car','→ 新都心','約 15 分鐘','mv'],
- ['11:00','12:00','shop','DFS 沖繩／山田電機 那霸本店','都 10:00 開門、免費停車・DFS 先到 1F 拿 9 折券・山田電機看麵包超人','','DFS 沖縄'],
- ['12:00','12:05','car','→ 午餐','約 5 分鐘','mv'],
- ['12:05','13:05','eat','Steak House 88 Jr.（真嘉比）或 やっぱりステーキ（新都心）','二選一','','ステーキハウス88Jr. 真嘉比店'],
- ['13:05','13:25','car','→ 浦添港川外人住宅','沿 58 號往北・停外圍投幣停車場（如三井のリパーク）','mv'],
- ['13:25','14:35','spot','港川外人住宅','oHacorte 水果塔、Houki Boshi 黑糖可麗露（隔壁 1 分鐘）','','港川外人住宅'],
- ['14:35','14:50','car','→ PARCO CITY','約 10–15 分鐘','mv'],
- ['14:50','17:15','shop','PARCO CITY','17:00 前把要集中退稅的東西拿到 1F 綠區免稅櫃台','','サンエー浦添西海岸 PARCO CITY'],
- ['17:15','17:45','car','返回那霸飯店','約 25–30 分鐘','mv'],
- ['18:00','','eat','國際通：拉麵 → 唐吉訶德／MaxValu 牧志店','順便吃 Calbee+ 薯條、FUKUGIYA 年輪蛋糕','','国際通り'],
- ['19:30','','car','飯店還車','加滿油；店家營業到 20:00','','Almont Hotel Naha Kenchomae']]},
-{d:'2026-12-22',l:'12/22 二',t:'快樂賦歸',area:'那霸機場',
- warn:'前一晚已還車。到機場：走到県庁前站搭ゆいレール（首班約 06:00，到機場約 13 分鐘、¥270），行李多建議前一晚請櫃台叫計程車（約 ¥2,000）。',
- it:[['06:00','','stay','起床、退房、前往機場',''],
- ['06:30','','spot','退稅第 1 步：3F 出發大廳 10 號門 KIOSK','託運行李「前」先刷護照。綠燈直接去託運；紅燈帶商品到 9 號門旁海關櫃台'],
- ['06:45','','fly','託運、安檢、出境',''],
- ['07:15','','shop','退稅第 2 步：2F 管制區 42 號登機門旁領現金','自動退稅機 06:00（部分 06:45）– 21:30，扣約 1.1% 手續費'],
- ['','','shop','機場買：2 樓海關前蘋果派',''],
- ['08:30','09:15','fly','回程 NU301 那霸 → 桃園','日本跨洋航空（JTA）・09:15 抵達桃園']]}];
-
-const dayIdx=()=>{const t=today();const i=DAYS.findIndex(x=>x.d===t);return i<0?0:i};
-let curDay=dayIdx();
-function renderDays(){
- $('#days').innerHTML=DAYS.map((x,i)=>`<button data-i="${i}" class="${i===curDay?'on':''}">${x.l}<small>${x.area}</small></button>`).join('');
- const D=DAYS[curDay],isToday=D.d===today();
- const now=new Date(),nm=now.getHours()*60+now.getMinutes();
- const mins=s=>{if(!s)return -1;const[h,m]=s.split(':');return +h*60+ +m};
- let nowI=-1;if(isToday)D.it.forEach((r,i)=>{if(mins(r[0])>=0&&mins(r[0])<=nm)nowI=i});
- $('#dayview').innerHTML=`<div class="dayhead"><h3 style="font-size:22px">${D.l}｜${D.t}</h3><p>${isToday?'今天・':''}${D.area}・<a href="#weather">看天氣</a></p></div>
- ${D.warn?`<div class="warn">${D.warn}</div>`:''}
- <ul class="tl">${D.it.map((r,i)=>{const[s,e,k,t,n,mv,q]=r;return `<li class="${mv?'mv':''} ${i===nowI?'now':''}"><div class="tm">${s||'—'}${e&&!mv?`<small>– ${e}</small>`:''}</div><div><div class="tt">${mv?'🚗 ':`<span class="tag ${K[k][1]}">${K[k][0]}</span>`}${t}${mapA(q)}</div>${n?`<div class="nt">${n}</div>`:''}</div></li>`}).join('')}</ul>
- ${D.tip?`<p class="meta">${D.tip}</p>`:''}`;
-}
-$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curDay=+b.dataset.i;renderDays()});
-
-/* ===== 餐廳 ===== */
-const F=[
-['燒肉','燒肉五苑（北谷店）','北谷町美浜','11:30–23:00','牛五花吃到飽、石鍋拌飯','吃到飽約 ¥3,000–4,500','12/19 晚餐','焼肉五苑 北谷店'],
-['燒肉','焼肉 もとぶ牧場（本部店）','本部町大浜881-1','11:00–15:00、17:00–22:00（週二休）','本部牛特選燒肉組、和牛漢堡排','約 ¥4,000–8,000'],
-['燒肉','琉球の牛（國際通）','那霸市牧志3-2-3 3F','17:00–22:30','縣產和牛、炙燒和牛握壽司','約 ¥7,000–12,000'],
-['燒肉','燒肉神社（那霸店）','那霸市久茂地3-12-1 2F','17:00–00:00','厚切牛舌、黑毛和牛','約 ¥5,000–8,000'],
-['燒肉','十勝ホルモン KEMURI 曙店','那霸市曙2-22-14','17:00–00:00','炭燒內臟、牛橫膈膜','約 ¥3,000–5,000'],
-['燒肉','鉄板焼肉 大当り うるま店','宇流麻市赤道256-1','11:00–21:00（週一休）','鐵板豬肉高麗菜＋大蒜辣醬','約 ¥1,000–1,500'],
-['燒肉','炭火焼肉ぶち 久茂地','那霸市久茂地','','','',''],
-['燒肉','敘敘苑燒肉（PARCO CITY 3F）','浦添 PARCO CITY 3F','','海景燒肉','',''],
-['拉麵・麵飯','ラーメンちゃんや','那霸市牧志1-2-30','一–四 20:00–02:00、五六 20:00–05:00（週日休）','車海老高湯拉麵','','12/18 宵夜','ラーメンちゃんや 那覇'],
-['拉麵・麵飯','沖繩麵 EIBUN','那霸市壺屋1-5-14','11:00–16:00（週三休）','炙燒軟骨豬排沖繩麵','約 ¥1,000–1,500'],
-['拉麵・麵飯','いしぐふー（小祿具志店）','那霸市具志3-21-5','11:00–15:00（週一休）','炙燒豬軟骨麵、煎餃','約 ¥800–1,200'],
-['拉麵・麵飯','首里そば','那霸市首里赤田町1-7','11:30–14:00（週日、週四休）','手打沖繩麵、黑糖滷五花','約 ¥600–1,000'],
-['拉麵・麵飯','山原そば','本部町伊豆味926-1','11:00–15:00（週一、二休）','排骨麵、三層肉沖繩麵','約 ¥900–1,300'],
-['拉麵・麵飯','魁力屋（北谷店）','北谷町美浜9-8','11:00–00:00','特製醬油拉麵','約 ¥800–1,200'],
-['拉麵・麵飯','神翔拉麵','那霸市松尾2-11-16','11:30–20:30','濃郁豚骨、沾麵','約 ¥900–1,300'],
-['拉麵・麵飯','Apollo NOODLE WORKS','浦添市港川2-15-5','11:30–15:00、18:00–21:00','雞白湯拉麵、魚介沾麵','約 ¥1,000–1,500'],
-['拉麵・麵飯','Nagisa（名護）','名護市東江5-16-20','11:00–15:00（週一、二休）','小煮干醬油拉麵','約 ¥900–1,400'],
-['拉麵・麵飯','登龍門','那霸市久茂地2-11-16','11:30–04:00','濃厚擔擔麵','約 ¥900–1,300'],
-['拉麵・麵飯','琉家拉麵','那霸市松尾1-6-8','11:30–23:00（週三休）','琉黑拉麵、一口煎餃','約 ¥800–1,200'],
-['拉麵・麵飯','暖暮拉麵（那霸店）','那霸市牧志2-16-10','11:00–02:00','豚骨拉麵、烈火拉麵','約 ¥800–1,200'],
-['拉麵・麵飯','Marutama 味噌飯屋','那霸市樋川1-1-62','07:30–14:00（週日、一休）','味噌湯定食、紅味噌豚汁','約 ¥1,000–1,500'],
-['拉麵・麵飯','Potama（牧志市場本店）','那霸市松尾2-8-35','07:00–19:00','苦瓜天婦羅飯糰、炸蝦飯糰','約 ¥400–800'],
-['拉麵・麵飯','Kouri Shrimp（古宇利島）','今歸仁村古宇利314','11:00–17:00','蒜味奶油蝦飯','約 ¥1,200–1,800'],
-['拉麵・麵飯','The Garlic Shrimp','北谷町美浜9-1','11:30–21:00','夏威夷蒜味蝦餐盒','約 ¥1,200–1,800'],
-['拉麵・麵飯','宮古そば（宮古麵）','','','','',''],
-['牛排','Steak House 88 Jr.（真嘉比店）','那霸市真嘉比','','牛排','','12/21 午餐（二選一）','ステーキハウス88Jr. 真嘉比店'],
-['牛排','やっぱりステーキ（新都心 Apple Town）','那霸市新都心','','溶岩石牛排','','12/21 午餐（二選一）','やっぱりステーキ 新都心'],
-['居酒屋・宵夜','鶴龜合戰居酒屋 海の幸と山の幸','那霸市久茂地3-11-22','待確認','高 CP 生魚片拼盤、串燒','','12/18 宵夜','那覇市久茂地3-11-22'],
-['居酒屋・宵夜','Kitchen Hikaru','那霸市松尾2-11-15','17:30–00:00（週日休）','串燒拼盤、泡盛調酒','約 ¥2,500–4,000'],
-['居酒屋・宵夜','本格炭火焼き鳥 大統領','那霸市松尾2-8-34','17:00–00:00','炭烤雞肉串、烤雞翅','約 ¥2,000–3,500'],
-['居酒屋・宵夜','餃子屋弍ノ弐（那霸店）','那霸市牧志2-4-14','17:00–00:00','一口煎餃、麻婆豆腐','約 ¥1,500–2,500'],
-['居酒屋・宵夜','島唄（那霸）','那霸市久茂地3-9-10 2F','18:00–23:00','苦瓜炒豆腐、海葡萄、三層肉','約 ¥3,000–4,500'],
-['居酒屋・宵夜','赤とんぼ（牧志）','那霸市松尾2-21-16','18:00–02:00（週一休）','塔可飯、塔可餅皮卷','約 ¥600–1,200'],
-['居酒屋・宵夜','琉球しゃぶしゃぶ 琉豚祭 國際通店','那霸市國際通','','阿古豬吃到飽火鍋','¥3,980–5,980'],
-['居酒屋・宵夜','Onisan Kumoji 鬼島','那霸市久茂地3-12-4 Rafte B1','17:00–24:00','熱炒、生魚片吃到飽','¥4,100–6,300'],
-['居酒屋・宵夜','うちなー食道 鳴声以外','那霸市久茂地3-9-21','17:00–00:00','阿古豬火鍋','約 ¥3,000–5,000'],
-['居酒屋・宵夜','鰓呼吸','那霸市久茂地3-3-3','17:00–00:00','鮮魚刺身、海鮮炭火燒烤','約 ¥3,000–4,500'],
-['定食・在地料理','沖繩魚屋直營食堂','糸滿','待確認','生魚片丼、海膽焗烤龍蝦、魚湯','','12/20 午餐','沖縄の魚屋直営食堂 糸満'],
-['定食・在地料理','グルメ回転寿司市場 泡瀬店','沖繩市泡瀬','週三公休','迴轉壽司','','12/19 午餐','グルメ回転寿司市場 泡瀬店'],
-['定食・在地料理','豚とん亭 小禄駅前店','那霸市金城5-9-1 ワイズイン1F','06:00–22:00','縣產豬排定食、鐵板豬肉','約 ¥1,000–2,000','12/20 晚餐（二選一）','豚とん亭 小禄駅前店'],
-['定食・在地料理','沖縄とんかつ食堂 しまぶた屋','那霸','','沖繩豬排；網友說晚餐有含阿古豬涮涮鍋的套餐','','12/20 晚餐（二選一）','沖縄とんかつ食堂 しまぶた屋'],
-['燒肉','和牛すき焼きと牛骨ラーメン 康（波之上神宮前店）','那霸市辻2-28-1','17:00–23:00','石垣牛火鍋（就是 Threads 上說波上宮門口那家）','約 ¥4,000–7,000','','和牛すき焼きと牛骨ラーメン 康 波之上'],
-['定食・在地料理','首里殿內（首里）','那霸市首里金城町2-2-1','11:00–16:00、17:00–00:00','阿古豬涮涮鍋、琉球會席','約 ¥3,000–6,000'],
-['定食・在地料理','海邦食堂（浦添）','浦添市伊祖2-25-9','11:00–15:00、17:00–21:00（週一休）','海鮮丼、天婦羅定食','約 ¥1,000–2,000'],
-['定食・在地料理','ゆうなんぎい','那霸市久茂地3-3-3','12:00–15:00、17:30–22:30（週日休）','東坡肉、墨魚汁炒麵','約 ¥2,000–3,500'],
-['定食・在地料理','海人食堂（糸滿）','糸滿市西崎町4-19','10:00–19:00','鮪魚丼、海鮮天婦羅丼','約 ¥1,000–1,800'],
-['定食・在地料理','岬食堂（本部）','本部町備瀨1488','11:00–16:00（週三休）','本部牛肉麵、海鮮味噌定食','約 ¥1,000–1,800'],
-['定食・在地料理','鶏処なかそね','那霸市松尾2-10-20','17:00–23:00（週日休）','山原若雞串、地雞刺身','約 ¥2,500–4,000'],
-['定食・在地料理','漁師食堂','糸滿市西崎町4-19-1','10:00–19:00','海鮮丼、海膽奶油烤龍蝦','約 ¥1,500–2,500'],
-['早餐・甜點','CAMEL 早餐（北谷店）','北谷町','週三公休','美式早午餐、法式吐司','約 ¥1,000–1,800','12/19 早午餐','CAMEL 北谷'],
-['早餐・甜點','甘味處 萬丸 那霸泉崎店','那霸市泉崎1-9-7','週一–五 07:00–15:00','點飲料送吐司、紅豆泥、蛋','¥1,000 內','12/21 早餐（二選一）','甘味処 萬丸 那覇泉崎店'],
-['早餐・甜點','旅の終わりの朝ごはん 美栄橋本店','那霸市牧志2-21-7 1F','每天 08:00–13:00','烤飯糰定食烤到外層酥脆，配山椒粉；阿古豬定食附小火鍋','約 ¥1,200–2,000','12/21 早餐（二選一）','旅の終わりの朝ごはん 美栄橋本店'],
-['早餐・甜點','幸福鬆餅（瀨長島）','瀨長島 Umikaji Terrace','','舒芙蕾鬆餅','','12/20 下午','幸せのパンケーキ 瀬長島'],
-['早餐・甜點','oHacorte 港川本店','港川外人住宅','','水果塔','','12/21 下午','oHacorte 港川本店'],
-['早餐・甜點','Houki Boshi（ほうき星 港川本店）','港川外人住宅（oHacorte 旁 1 分鐘）','','黑糖可麗露、沖繩牛奶、鳳梨口味','','12/21 下午','ほうき星 港川'],
-['早餐・甜點','FUKUGIYA（ふくぎや 國際通店）','國際通中段，平和通入口附近','','紅芋年輪（紅樹）、黑糖年輪（黑樹）','','12/21 晚上','ふくぎや 国際通り店'],
-['早餐・甜點','Calbee+（國際通店）','國際通入口，靠近縣廳前站','','現炸海鹽薯條、紅芋吉拿棒','','12/21 晚上','カルビープラス 沖縄国際通り店'],
-['早餐・甜點','林擒堂 糖葫蘆','國際通','','糖葫蘆',''],
-['早餐・甜點','Suien','讀谷村座喜味367','10:30–17:00（週三–五休）','天然酵母麵包、季節湯套餐','約 ¥800–1,500'],
-['早餐・甜點','宗像堂','宜野灣市嘉數1-22-12','10:00–17:00（週一–三休）','石窯天然酵母麵包','約 ¥500–1,200'],
-['早餐・甜點','YUKURINA','那霸市久茂地3-1-1','10:00–20:00','水果鬆餅、精品咖啡','約 ¥1,000–1,600'],
-['早餐・甜點','Marco Polo Garden Cafe','中城村北上原552-1','咖啡 9:00–15:00、麵包 9:00–19:00','','']];
-let fcat='全部';
-function renderFood(){
- const cats=['全部','行程中',...new Set(F.map(r=>r[0]))];
- $('#ff').innerHTML=cats.map(c=>`<button class="${c===fcat?'on':''}">${c}</button>`).join('');
- const q=$('#fq').value.trim().toLowerCase();
- const L=F.filter(r=>(fcat==='全部'||(fcat==='行程中'?r[6]:r[0]===fcat))&&(!q||r.join(' ').toLowerCase().includes(q)));
- $('#flist').innerHTML=L.map(r=>`<div class="card"><div class="meta">${r[0]}${r[6]?` <span class="tag eat">行程中・${r[6]}</span>`:''}</div><h3>${r[1]}${mapA(r[7]||(r[2]?r[1]+' '+r[2]:r[1]+' 沖縄'))}</h3>${r[4]?`<p style="margin:6px 0">${r[4]}</p>`:''}${r[2]?`<div class="meta">📍 ${r[2]}</div>`:''}${r[3]?`<div class="meta">🕒 ${r[3]}</div>`:''}${r[5]?`<div class="price">${r[5]}</div>`:''}</div>`).join('')||'<p class="meta">找不到符合的餐廳。</p>';
-}
-$('#ff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fcat=b.textContent;renderFood()});
-$('#fq').addEventListener('input',renderFood);
-
-/* ===== 景點・逛街 ===== */
-const S=[
-{c:'購物中心',n:'AEON MALL Okinawa Rycom（永旺夢樂城沖繩來客夢）',d:'12/19',q:'イオンモール沖縄ライカム',
- f:[['1F','AEON STYLE 超市、100 噸水族館、退稅區、BLUE SEAL、TULLY\'S、KOI Thé、Pokémon Center、UNIQLO、GU、H&M、GLOBAL WORK、mont-bell、ABC-MART GRAND STAGE、Workman Colors（平價機能衣）'],['2F','NITORI、KOJIMA×BIC CAMERA、AEON STYLE、3COINS+plus、DAISO 大型店、0% OKINAWA（吉伊卡哇快閃）、Rycom Village、mega sports'],['3F','玩具反斗城、三麗鷗、蠟筆小新、吉卜力、Rycom Gourmet World（鳥玉、築地銀章魚燒、KIJIMUNA 塔可飯）'],['4F','電影院、楽市楽座（扭蛋／夾娃娃）、VR/MR、モーリーファンタジー、餐廳街、A&W'],['5F','餐廳（鍋島燒肉等）']],
- note:'退稅：紅標店家（Global Tax Free）在店內用護照辦；綠標區（AEON STYLE 超市、化妝品）先結帳，再帶收據＋商品＋護照到 1F 櫃台。'},
-{c:'購物中心',n:'iias 沖繩豐崎',d:'12/20',q:'iias沖縄豊崎',
- f:[['1F','AEON STYLE 超市、札幌藥妝、KOJIMA×Bic Camera、DAISO、OWNDAYS、XEBIO；美食街：A&W、Kijimuna 塔可飯、Yanbaru Gelato、一幸舍拉麵、天麩羅えびのや、OK STEAK'],['2F','DMM Kariyushi 水族館入口、Cat Café MOFF、UNIQLO、H&M、首里石鹼、MAJUN OKINAWA、星巴克、貢茶、退稅櫃台'],['3F','Honeys、GU、ABC-MART、JINS、西松屋、LOFT、Little Universe 微縮樂園、namco、大型扭蛋店']],
- note:'各店免稅品結帳後，帶護照與當日發票到 2F 退稅櫃台集中辦理（Bic Camera、AEON 有自己的櫃台）。對面就是 ASHIBINAA Outlet。'},
-{c:'購物中心',n:'PARCO CITY（San-A 浦添西海岸）',d:'12/21',q:'サンエー浦添西海岸 PARCO CITY',
- f:[['1F 橘區','SAN-A 食品館、KALDI、久世福商店、沖繩寶島、吉伊卡哇餐廳、BLUE SEAL、Yanbaru Gelato、Mister Donut、丸龜製麵、LITTLE MERMAID'],['1F 綠區','HANDS、松本清、3COINS+plus、SAN-A 化妝品、觀光案內所、<b>GLOBAL TAX FREE 統一免稅櫃台</b>、外幣兌換機、ATM'],['1F 藍區','EDION 愛電王（吹風機、美容儀、相機）'],['2F','海景美食街（A&W、鳥玉、通堂、88 牛排、極味屋、牛舌、大阪王將）・<b>阿卡將本鋪</b>・ZARA、GU、H&M、BEAMS、niko and…・THE NORTH FACE、ABC-MART、LEGO'],['3F','UNIQLO 與 MUJI 沖繩最大店、DAISO、2nd STREET・吉伊卡哇樂園、橡子共和國、任天堂、扭蛋專門店・<b>Markey\'s／petit main／breeze／babydoll</b>（童裝區）・敘敘苑、一風堂、星巴克、HMV']],
- note:'17:00 前把要集中退稅的戰利品拿到 1F 綠區免稅櫃台。'},
-{c:'購物中心',n:'DFS 沖繩（T 廣場）',d:'12/21',q:'DFS 沖縄',
- f:[['1F','伴手禮、黑糖、清酒、點心（多可現場帶走）、酒類・<b>先到 1F 拿 9 折券</b>'],['2F','LV、CHANEL、GUCCI、PRADA、YSL、Cartier、Celine、Burberry・SK-II、SUQQU、Jo Malone、diptyque、Dior・租車櫃台'],['3F','沖繩 teamLab 未來園、餐飲']],note:'10:00 開門，免費停車。'},
-{c:'購物中心',n:'San-A 那霸 Main Place',d:'',q:'サンエー那覇メインプレイス',
- f:[['1F','San-A 食品館、EDION、Hands、服飾、餐廳'],['2F','DAISO、ABC-MART、雜貨、美食廣場、遊戲中心、電影院'],['3–5F','立體停車場']],note:''},
-{c:'國際通',n:'國際通逛街清單',d:'12/18、12/19、12/21 晚上',q:'国際通り',
- f:[['伴手禮','御菓子御殿（松尾店／牧志店）、南國市場／沖繩寶島、美麗三品、splash okinawa（火龍果、泡盛等限定口味）'],['電器','Bic Camera（曬黑娃娃比較便宜）'],['吃','FUKUGIYA 現烤年輪蛋糕、Calbee+ 現炸薯條、林擒堂糖葫蘆'],['宵夜採買','唐吉訶德、MaxValu 牧志店']],note:''},
-{c:'其他店家',n:'行程中的其他店',d:'',q:'',
- f:[['12/19','道の駅許田、Seria メイクマン美浜店、Birthday（米餅）、San-A Hamby Town／Fresh Plaza Union 北谷'],['12/20','MEGA 唐吉訶德壺川店、ASHIBINAA Outlet、AEON 那霸店（tutuanna 2F）'],['12/21','世豐商店（黑糖、雪鹽）、山田電機 那霸本店（麵包超人）、港川外人住宅']],note:''},
-{c:'景點',n:'沖宮',d:'12/20',q:'沖宮 那覇',f:[['資訊','琉球八社之一，在奧武山公園內。社務所／御守 09:00–17:00，境內 24 小時可參拜。那霸市奧武山町44']],note:''},
-{c:'景點',n:'西來院 達摩寺（首里）',d:'12/20',q:'西来院 達磨寺',f:[['資訊','買達摩御守、拍照']],note:''},
-{c:'景點',n:'瀨長島 Umikaji Terrace',d:'12/20',q:'瀬長島ウミカジテラス',f:[['資訊','白色階梯商店街，看飛機起降與夕陽，幸福鬆餅']],note:''},
-{c:'景點',n:'港川外人住宅',d:'12/21',q:'港川外人住宅',f:[['資訊','美式老屋改建的咖啡、甜點店；道路窄，停外圍投幣停車場']],note:''},
-{c:'景點',n:'美國村（北谷美浜）',d:'12/19',q:'美浜アメリカンビレッジ',f:[['資訊','逛街、Sunset Beach 夕陽、Depot Island 海濱步道']],note:''},
-{c:'景點',n:'波上宮',d:'備選',q:'波上宮',f:[['資訊','建在海邊斷崖上的神社，離飯店開車約 5 分鐘']],note:''},
-{c:'景點',n:'沖繩美麗海水族館',d:'備選',q:'沖縄美ら海水族館',f:[['資訊','可以抽一番賞；在北部本部町，從那霸開車約 2 小時']],note:''},
-{c:'景點',n:'DMM Kariyushi 水族館',d:'備選',q:'DMMかりゆし水族館',f:[['資訊','在 iias 豐崎裡，比較靠市區；入口在 2F']],note:''},
-{c:'景點',n:'知念岬公園・奧武島・木綿原海灘',d:'12/20 順路可選',q:'知念岬公園',f:[['資訊','南部東側海景拍照點']],note:''}];
-let scat='全部';
-function renderShop(){
- const cats=['全部',...new Set(S.map(x=>x.c))];
- $('#sf').innerHTML=cats.map(c=>`<button class="${c===scat?'on':''}">${c}</button>`).join('');
- $('#slist').innerHTML=S.filter(x=>scat==='全部'||x.c===scat).map(x=>`<div class="card"><div class="meta">${x.c}${x.d?` <span class="tag shop">${x.d}</span>`:''}</div><h3>${x.n}${mapA(x.q)}</h3><div class="floor">${x.f.map(f=>`<p style="margin:8px 0"><b>${f[0]}</b>　${f[1]}</p>`).join('')}</div>${x.note?`<div class="warn" style="margin-bottom:0">${x.note}</div>`:''}</div>`).join('');
-}
-$('#sf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scat=b.textContent;renderShop()});
-
-/* ===== 共用狀態（記帳、清單、匯率） ===== */
-const DEF_RATE=0.21;  // 台灣銀行日圓現金賣出 2026/11/30，連不上網路時才用
-let st=Object.assign({names:['我','國修'],checks:{},shop:[],rate:0},LS.get('state',{}));
-if(st.names[1]==='旅伴')st.names[1]='國修';
-let exps=LS.get('exps',[]);
-let live=LS.get('live',null);   // {r, t, src}
-const rate=()=>+st.rate>0?+st.rate:(live&&+live.r>0?+live.r:DEF_RATE);
-const nt=y=>Math.round(y*rate());
-const fmt=n=>Math.round(n).toLocaleString('zh-TW');
-let stT;function saveSt(){LS.set('state',st);clearTimeout(stT);stT=setTimeout(()=>push({action:'state',state:st}),800)}
-
-/* ===== 匯率 ===== */
-function conv(){const j=+$('#jpy').value||0;$('#twd').textContent='NT$ '+fmt(nt(j));const t=+$('#twdin').value||0;$('#jpyout').textContent='¥ '+fmt(t/rate())}
-function renderYen(){
- $('#rate').value=+st.rate>0?st.rate:'';
- $('#rate').placeholder=rate().toFixed(4);
- $('#rateline').textContent=+st.rate>0?`使用你設定的匯率：1 日圓 = ${(+st.rate).toFixed(4)} 台幣`:live?`即時匯率：1 日圓 = ${(+live.r).toFixed(4)} 台幣（${live.t} 更新）`:`暫時抓不到即時匯率，先用 1 日圓 = ${DEF_RATE} 台幣`;
- $('#qk').innerHTML=[100,300,500,1000,1500,3000,5000,10000,30000].map(v=>`<button class="btn" data-v="${v}">¥${fmt(v)}</button>`).join('');
- const P=[100,200,300,500,800,1000,1500,2000,3000,4000,5000,8000,10000,15000,20000,30000,50000,100000];
- const h=P.length/2;let r='';for(let i=0;i<h;i++)r+=`<tr><td class="n">¥${fmt(P[i])}</td><td class="n">${fmt(nt(P[i]))}</td><td class="n">¥${fmt(P[i+h])}</td><td class="n">${fmt(nt(P[i+h]))}</td></tr>`;
- $('#ptab tbody').innerHTML=r;conv();
-}
-$('#jpy').addEventListener('input',conv);$('#twdin').addEventListener('input',conv);
-$('#qk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#jpy').value=b.dataset.v;conv()});
-let rt;$('#rate').addEventListener('input',()=>{const v=+$('#rate').value;if(!(v>0))return;st.rate=v;clearTimeout(rt);rt=setTimeout(()=>{saveSt();renderYen();renderMoney();renderBuy();renderWant()},600)});
-$('#rateReset').addEventListener('click',()=>{st.rate=0;saveSt();renderYen();renderMoney()});
-async function getRate(){
- const done=(r,t,src)=>{live={r,t,src};LS.set('live',live);renderYen();renderMoney();renderBuy();renderWant()};
- try{const j=await (await fetch('https://open.er-api.com/v6/latest/JPY')).json();
-  if(j.result==='success'&&j.rates&&j.rates.TWD){const d=new Date(j.time_last_update_unix*1000);return done(j.rates.TWD,(d.getMonth()+1)+'/'+d.getDate(),'er-api')}}catch(e){}
- try{const j=await (await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.json')).json();
-  if(j.jpy&&j.jpy.twd){const p=String(j.date).split('-');return done(j.jpy.twd,(+p[1])+'/'+(+p[2]),'currency-api')}}catch(e){}
- renderYen();
-}
-
-/* ===== 天氣（Open-Meteo） ===== */
-const LOC=[['那霸',26.2124,127.6792],['北谷',26.3164,127.7577],['糸滿',26.1236,127.6658],['浦添',26.2459,127.7219]];
-const WXD=[['2026-12-18','那霸',0],['2026-12-19','北谷・名護',1],['2026-12-20','糸滿・豐見城',2],['2026-12-21','那霸・浦添',3],['2026-12-22','那霸機場',0]];
-const WC=c=>c===0?['☀️','晴']:c===1?['🌤','大致晴朗']:c===2?['⛅','晴時多雲']:c===3?['☁️','陰天']:c<=48?['🌫','有霧']:c<=57?['🌦','毛毛雨']:c<=61?['🌦','小雨']:c<=63?['🌧','下雨']:c<=67?['🌧','大雨']:c<=77?['🌨','下雪']:c<=80?['🌦','短暫陣雨']:c<=82?['🌧','陣雨']:['⛈','雷雨'];
-const md=d=>{const p=d.split('-');return (+p[1])+'/'+(+p[2])};
-function renderWx(W){
- const t=today();
- if(W&&W[0]&&W[0].current){const c=W[0].current,[ic,tx]=WC(c.weather_code);
-  $('#wxnow').innerHTML=`<div class="meta">那霸現在</div><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="big">${Math.round(c.temperature_2m)}°C</div><div style="font-size:20px;font-weight:700">${ic} ${tx}</div><div class="meta">風速 ${Math.round(c.wind_speed_10m)} km/h</div></div>`}
- else $('#wxnow').innerHTML='<p class="meta">暫時抓不到天氣資料，請稍後再開一次，或用下方連結查。</p>';
- $('#wlist').innerHTML=WXD.map(([d,name,li])=>{
-  const dl=W&&W[li]&&W[li].daily;const i=dl?dl.time.indexOf(d):-1;
-  const link=`<a href="https://www.google.com/search?q=${encodeURIComponent(LOC[li][0]+' 天気 '+md(d))}">Google 天氣 ↗</a>`;
-  if(i<0){const av=new Date(2026,+d.slice(5,7)-1,+d.slice(8)-15);
-   return `<div class="card"><h3>${md(d)}｜${name}</h3><p class="meta">${av.getMonth()+1}/${av.getDate()} 左右開始看得到預報</p><p class="meta">平年：白天約 21–23°C、早晚 15–17°C</p>${link}</div>`}
-  const [ic,tx]=WC(dl.weather_code[i]);const pr=dl.precipitation_probability_max[i];
-  return `<div class="card"${d===t?' style="outline:3px solid var(--coral)"':''}><h3>${md(d)}｜${name}${d===t?'（今天）':''}</h3><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:6px 0"><span style="font-size:28px">${ic}</span><b style="font-size:26px;color:var(--sea)">${Math.round(dl.temperature_2m_max[i])}° / ${Math.round(dl.temperature_2m_min[i])}°</b><span>${tx}</span></div><p class="meta">降雨機率 ${pr??'—'}%・最大風速 ${Math.round(dl.wind_speed_10m_max[i])} km/h${pr>=50?'・記得帶傘':''}${dl.wind_speed_10m_max[i]>=30?'・風大，外套要擋風':''}</p>${link}</div>`}).join('');
-}
-async function getWx(){
- const c=LS.get('wx',null);if(c){renderWx(c.W);$('#wxst').textContent=`上次更新：${c.t}`}else renderWx(null);
- try{const u='https://api.open-meteo.com/v1/forecast?latitude='+LOC.map(x=>x[1]).join(',')+'&longitude='+LOC.map(x=>x[2]).join(',')+'&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FTokyo&forecast_days=16';
-  let W=await (await fetch(u)).json();if(!Array.isArray(W))W=[W];if(!W[0]||!W[0].daily)throw 0;
-  const n=new Date(),t=(n.getMonth()+1)+'/'+n.getDate()+' '+pad(n.getHours())+':'+pad(n.getMinutes());
-  LS.set('wx',{W,t});renderWx(W);$('#wxst').textContent=`已更新：${t}（每次打開網頁會自動更新）`;
- }catch(e){if(!c)$('#wxst').textContent='暫時抓不到天氣資料，請確認有網路再重新打開。'}
-}
-
-/* ===== 記帳 ===== */
-const CATS=['餐飲','交通・油錢','購物','伴手禮','藥妝','門票・體驗','住宿','其他'];
-$('#ec').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
-$('#ed').innerHTML=DAYS.map(x=>`<option value="${x.d}">${x.l}</option>`).join('')+'<option value="pre">出發前</option>';
-const ti=DAYS.findIndex(x=>x.d===today());if(ti>=0)$('#ed').value=DAYS[ti].d;
-function bars(m){const mx=Math.max(1,...m.map(x=>x[1]));return m.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div style="background:var(--chip);border-radius:5px"><div class="bar" style="width:${v/mx*100}%"></div></div><span class="price">¥${fmt(v)}</span></div>`).join('')}
-function renderMoney(){
- $('#ew').innerHTML=st.names.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join('');
- $('#n0').value=st.names[0];$('#n1').value=st.names[1];
- const L=[...exps].sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));
- const tot=L.reduce((s,e)=>s+(+e.amt||0),0);
- const cash=L.filter(e=>e.pay==='現金').reduce((s,e)=>s+(+e.amt||0),0);
- $('#kpi').innerHTML=`<div>全程總花費<b>¥${fmt(tot)}</b><span class="meta">約 NT$ ${fmt(nt(tot))}</span></div><div>每人平均<b>¥${fmt(tot/2)}</b><span class="meta">約 NT$ ${fmt(nt(tot/2))}</span></div><div>現金支出<b>¥${fmt(cash)}</b><span class="meta">${L.length} 筆</span></div>`;
- const dl={pre:'出發前'};DAYS.forEach(x=>dl[x.d]=x.l);
- const by=(f)=>{const m={};L.forEach(e=>{const k=f(e);m[k]=(m[k]||0)+(+e.amt||0)});return Object.entries(m)};
- $('#byday').innerHTML=L.length?bars(['pre',...DAYS.map(x=>x.d)].map(d=>[dl[d],by(e=>e.date).find(x=>x[0]===d)?.[1]||0]).filter(x=>x[1]>0)):'<p class="meta">還沒有資料</p>';
- $('#bycat').innerHTML=L.length?bars(by(e=>e.cat).sort((a,b)=>b[1]-a[1])):'<p class="meta">還沒有資料</p>';
- // 分帳：每人應付 vs 實付
- const paid=[0,0],owe=[0,0];
- L.forEach(e=>{const a=+e.amt||0,w=+e.who||0;paid[w]+=a;if(e.split==='own')owe[w]+=a;else{owe[0]+=a/2;owe[1]+=a/2}});
- const diff=paid[0]-owe[0];
- $('#settle').innerHTML=`<p>${esc(st.names[0])} 付了 ¥${fmt(paid[0])}・${esc(st.names[1])} 付了 ¥${fmt(paid[1])}</p><p style="font-size:20px;font-weight:900;margin:6px 0">${Math.abs(diff)<1?'目前剛好打平 👍':`${esc(st.names[diff>0?1:0])} 要給 ${esc(st.names[diff>0?0:1])} ¥${fmt(Math.abs(diff))}（約 NT$ ${fmt(nt(Math.abs(diff)))}）`}</p>`;
- $('#etab tbody').innerHTML=L.map(e=>`<tr><td>${esc(dl[e.date]||e.date)}</td><td>${esc(e.name)}<div class="meta">${esc(st.names[+e.who]||'')}・${e.split==='own'?'自己的':'平分'}</div></td><td>${esc(e.cat)}</td><td>${esc(e.pay)}</td><td class="n">¥${fmt(+e.amt||0)}</td><td class="n">${fmt(nt(+e.amt||0))}</td><td><button class="btn" data-del="${esc(e.id)}" aria-label="刪除">刪除</button></td></tr>`).join('');
- $('#empty').style.display=L.length?'none':'block';
-}
-$('#ef').addEventListener('submit',async ev=>{ev.preventDefault();
- const e={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$('#ed').value,name:$('#en').value.trim(),amt:+$('#ea').value,cat:$('#ec').value,pay:$('#ep').value,who:+$('#ew').value,split:$('#es').value,ts:new Date().toISOString()};
- if(!e.name||!(e.amt>0))return;
- exps.push(e);LS.set('exps',exps);renderMoney();$('#en').value='';$('#ea').value='';$('#en').focus();
- push({action:'add',e:{...e,payer:st.names[e.who]||''}});
-});
-$('#etab').addEventListener('click',async ev=>{const b=ev.target.closest('[data-del]');if(!b)return;
- if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='確定刪除？';setTimeout(()=>{if(b.isConnected){b.dataset.c='';b.textContent='刪除'}},3000);return}
- const id=b.dataset.del;exps=exps.filter(x=>x.id!==id);LS.set('exps',exps);renderMoney();
- push({action:'del',id});
-});
-$('#nsave').addEventListener('click',()=>{st.names=[$('#n0').value.trim()||'我',$('#n1').value.trim()||'國修'];saveSt();renderMoney()});
-
-/* ===== 清單 ===== */
-const PREP=[
-['p1','護照（效期涵蓋回程日）'],['p2','台灣駕照正本＋日文譯本（監理站申請），兩人都要開車就兩人都帶'],['p3','Visit Japan Web 填好，截圖入境 QR Code'],
-['p4','電子機票存在手機（去程 NU308、回程 NU301）'],['p5','通知飯店 12/18 會在 23:00 後才到'],['p6','Holiday Rent a Car：12/19 08:30 送車、12/21 19:30 飯店還車，把聯絡電話存進手機'],
-['p7','燒肉五苑 北谷店 12/19（六）晚上線上訂位'],['p8','網卡或 eSIM（開車導航一定要有網路）'],['p9','旅平險、海外突發疾病險'],
-['p10','信用卡＋少量日幣現金（休息站、小店、停車場常收現金）'],['p11','Suica／ICOCA（搭ゆいレール、超商都能用）'],['p12','行動電源放隨身行李，不能託運'],
-['p13','防風外套（12 月海風很冷）'],['p14','Google 地圖先存好要去的地點'],['p15','優惠券條碼截圖存進手機相簿（見「優惠券」分頁）'],['p16','12/19 下午看北谷町 IG @chatan_do 確認有沒有放煙火']];
-const SHOP0=['曬黑娃娃（Bic Camera）','tutuanna 襪子（AEON 那霸 2F）','達摩御守（西來院）','黑糖、雪鹽（世豐商店）','麵包超人（山田電機）','米餅（Birthday）','紅芋／黑糖年輪蛋糕（FUKUGIYA）','機場 2F 海關前蘋果派'];
-function renderLists(){
- $('#prep').innerHTML=PREP.map(([id,t])=>`<li class="${st.checks[id]?'done':''}"><input type="checkbox" id="${id}" ${st.checks[id]?'checked':''}><span><label for="${id}" style="color:inherit;font-size:16px;margin:0">${t}</label></span></li>`).join('');
-}
-$('#prep').addEventListener('change',e=>{st.checks[e.target.id]=e.target.checked;saveSt();renderLists()});
-
-
-/* ===== 實用資訊 ===== */
-const INFO=[
-['住宿','縣廳前阿爾蒙特飯店',`<p>沖縄県那覇市久茂地1-3-5<br>TEL 098-866-3811</p><p class="meta">Check-in 14:00–23:00・Check-out 11:00<br>離ゆいレール県庁前站走路 3 分鐘、國際通 1 分鐘<br>停車場 ¥1,100／晚（14:00–隔天 11:00），先到先停<br>自助早餐約 ¥1,650／人；有大浴場、投幣洗衣機</p>`],
-['租車','Holiday Rent a Car',`<p>沖縄県那覇市西2-6-11・每天 08:00–20:00<br>那霸市區飯店免費送車、取車</p><p>12/19 08:30 送車到飯店・12/21 19:30 飯店還車</p><p class="meta">電話與預約編號：<b>待補</b>（看訂車確認信）<br><a href="https://holiday-rentacar.com">holiday-rentacar.com ↗</a></p><p class="meta">取車要帶：護照、台灣駕照正本、日文譯本。還車前加滿油。</p>`],
-['開車','在沖繩開車',`<ul style="padding-left:18px;margin:6px 0"><li>靠<b>左</b>行駛，右轉要讓直行車</li><li>導航輸入<b>電話號碼</b>或 <b>MapCode</b> 最準（飯店 MapCode 33156138）</li><li>加油說：「レギュラー満タン、カードで」（普通汽油加滿，刷卡）</li><li>紅色倒三角「止まれ」＝一定要完全停車</li><li>那霸市區 07:30–09:00、17:00–19:00 很塞，時間抓寬一點</li><li>日本酒駕罰很重，有喝酒絕對不開車</li></ul>`],
-['回程','12/22 去機場與退稅',`<p>06:00 退房 → 県庁前站搭ゆいレール（約 13 分鐘、¥270）或計程車（約 ¥2,000）。</p><p class="meta">① 3F 出發大廳 10 號門旁 KIOSK 刷護照（託運前）。綠燈直接託運；紅燈帶商品到 9 號門旁海關櫃台。<br>② 出境後到 2F 管制區 42 號登機門旁的自動退稅機領日幣現金（06:00／06:45–21:30，扣約 1.1%）。<br>完整說明見「<a href="#tax">退稅新制</a>」分頁。</p>`],
-['緊急','緊急電話',`<table><tr><td>報警</td><td class="n"><b>110</b></td></tr><tr><td>救護車、火災</td><td class="n"><b>119</b></td></tr><tr><td>台北駐日經濟文化代表處 那霸分處</td><td class="n">098-862-7008</td></tr><tr><td>那霸分處 急難救助（車禍、搶劫、危及生命）</td><td class="n">080-8056-0122</td></tr><tr><td>外交部旅外國人急難救助（台灣）</td><td class="n">0800-085-095</td></tr></table><p class="meta">台灣手機漫遊撥日本號碼：前面加 +81，去掉開頭的 0。</p>`],
-['其他','電壓與付款',`<p class="meta">日本 100V、插頭和台灣一樣，不用轉接頭。大部分店能刷卡，但休息站、小吃店、投幣停車場常常只收現金。</p>`]];
-$('#ilist').innerHTML=INFO.map(x=>`<div class="card"><div class="meta">${x[0]}</div><h3>${x[1]}</h3>${x[2]}</div>`).join('')+
-`<div class="card" style="grid-column:1/-1"><div class="meta">常用日文（點開給店員看）</div><h3>指著念就好</h3><table class="stack"><thead><tr><th>日文</th><th>意思</th></tr></thead><tbody>${[
-['2人です','兩位'],['予約した〇〇です','我有預約，名字是〇〇'],['おすすめは何ですか？','推薦什麼？'],['これをください','我要這個'],['お会計お願いします','麻煩結帳'],['カードで払えますか？','可以刷卡嗎？'],['免税できますか？','可以免稅嗎？'],['袋はいりません','不用袋子'],['トイレはどこですか？','廁所在哪裡？'],['ここに行きたいです','我想去這裡（搭配地圖）'],['レギュラー満タンでお願いします','普通汽油加滿'],['写真を撮ってもいいですか？','可以拍照嗎？']
-].map(r=>`<tr><td style="font-size:18px;font-weight:700">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`;
-
-/* ===== 代購 ===== */
-let buys=LS.get('buys',[]),bfil='全部',bedit=null,tblOld=false,qManual=false;
-const BST=['待買','已買到','買不到','已交貨'],KIND={g:'一般',f:'食品',c:'菸'};
-const qrate=()=>+st.qrate>0?+st.qrate:0.24, qcig=()=>st.qcig!==undefined&&st.qcig!==''&&!isNaN(+st.qcig)?+st.qcig:15;
-const trOf=k=>k==='f'?8:10, preOf=(p,k)=>Math.round(p*100/(100+trOf(k))), incOf=(pre,k)=>Math.round(pre*(100+trOf(k))/100);
-// 含稅／未稅兩格互相帶入
-function linkPrice(inc,pre,kind,after){let last='inc';
- $(inc).addEventListener('input',()=>{last='inc';const v=+$(inc).value;$(pre).value=v?preOf(v,$(kind).value):'';after&&after()});
- $(pre).addEventListener('input',()=>{last='pre';const v=+$(pre).value;$(inc).value=v?incOf(v,$(kind).value):'';after&&after()});
- $(kind).addEventListener('change',()=>{if(last==='inc'){const v=+$(inc).value;$(pre).value=v?preOf(v,$(kind).value):''}else{const v=+$(pre).value;$(inc).value=v?incOf(v,$(kind).value):''}after&&after()});}
-function bAuto(p,kind){return {x:Math.round(p*qrate()),q:Math.round(p*qrate()*(kind==='c'?1+qcig()/100:1))}}
-function bCalc(b){
- const q=Math.max(1,+b.qty||1),p=+b.price||0,pre=+b.pre||(p?preOf(p,b.kind):0),a=bAuto(p,b.kind);
- const qu=+b.quote>0?+b.quote:a.q, refund=b.tf?Math.max(0,(p-pre)*q):0, costJ=p*q-refund, costN=Math.round(costJ*rate());
- return {q,p,pre,x:a.x,auto:a.q,qu,qt:qu*q,refund,costJ,costN,profit:qu*q-costN};
-}
-function bFormAuto(){const p=+$('#bprice').value||0,a=bAuto(p,$('#bkind').value);$('#bx').value=p?a.x:'';$('#bxr').textContent=qrate();if(!qManual)$('#bquote').value=p?a.q:'';bPrev()}
-function bPrev(){const c=bCalc({qty:$('#bqty').value,price:$('#bprice').value,pre:$('#bpre').value,kind:$('#bkind').value,tf:$('#btf').value==='1',quote:$('#bquote').value});
- $('#bprev').innerHTML=c.p?`<div class="kpi" style="gap:16px"><div>報價${c.q>1?`（×${c.q}）`:''}<b style="font-size:22px">NT$ ${fmt(c.qt)}</b><span class="meta">${qManual?'自訂報價':$('#bkind').value==='c'?`含稅 ¥${fmt(c.p)} × ${qrate()} × ${1+qcig()/100}`:`含稅 ¥${fmt(c.p)} × ${qrate()}`}</span></div><div>預估賺<b style="font-size:22px;color:${c.profit<0?'var(--coral)':'var(--sea)'}">NT$ ${fmt(c.profit)}</b><span class="meta">成本約 NT$ ${fmt(c.costN)}${c.refund?`（已扣退稅 ¥${fmt(c.refund)}）`:''}</span></div></div>`:'<p class="meta" style="margin:0">填含稅或未稅單價，會自動算出另一個、× 報價匯率的價錢、報價和預估賺多少。</p>'}
-linkPrice('#bprice','#bpre','#bkind',bFormAuto);
-$('#bquote').addEventListener('input',()=>{qManual=$('#bquote').value!=='';bPrev()});
-['#bqty','#btf'].forEach(id=>$(id).addEventListener('input',bPrev));$('#bkind').addEventListener('change',bFormAuto);
-function renderBuy(){
- $('#qrate').value=qrate();$('#qcig').value=qcig();$('#bsetsum').textContent=`含稅價 × ${qrate()}、菸 +${qcig()}%`;$('#bxr').textContent=qrate();
- const L=[...buys].sort((a,b)=>String(a.who).localeCompare(String(b.who),'zh-Hant')||String(a.ts).localeCompare(String(b.ts)));
- const ok=L.filter(b=>b.stat!=='買不到');const C=ok.map(bCalc);
- const quote=C.reduce((s,c)=>s+c.qt,0),unpaid=ok.reduce((s,b,i)=>s+(b.paid?0:C[i].qt),0),profit=C.reduce((s,c)=>s+c.profit,0),cost=C.reduce((s,c)=>s+c.costN,0);
- $('#bkpi').innerHTML=`<div>報價合計<b>NT$ ${fmt(quote)}</b><span class="meta">${ok.length} 項・待買 ${L.filter(b=>b.stat==='待買').length} 項</span></div><div>還沒收的錢<b>NT$ ${fmt(unpaid)}</b></div><div>預估賺<b style="color:${profit<0?'var(--coral)':'var(--sea)'}">NT$ ${fmt(profit)}</b><span class="meta">成本約 NT$ ${fmt(cost)}</span></div>`;
- $('#bwholist').innerHTML=[...new Set(L.map(b=>b.who))].map(w=>`<option value="${esc(w)}">`).join('');
- const people=['全部',...new Set(L.map(b=>b.who))];if(!people.includes(bfil))bfil='全部';
- $('#bfil').innerHTML=people.map(p=>`<button class="${p===bfil?'on':''}">${esc(p)}</button>`).join('');
- const groups={};L.filter(b=>bfil==='全部'||b.who===bfil).forEach(b=>(groups[b.who]=groups[b.who]||[]).push(b));
- $('#blist').innerHTML=Object.entries(groups).map(([w,arr])=>{
-  const g=arr.filter(b=>b.stat!=='買不到'),gc=g.map(bCalc);const gq=gc.reduce((s,c)=>s+c.qt,0),gu=g.reduce((s,b,i)=>s+(b.paid?0:gc[i].qt),0),gp=gc.reduce((s,c)=>s+c.profit,0);
-  const srcs=[...new Set(arr.map(b=>b.src).filter(Boolean))].join('、');
-  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3>${esc(w)}${srcs?` <span class="tag">${esc(srcs)}</span>`:''}</h3><button class="btn" data-copy="${esc(w)}">複製明細給 ${esc(w)}</button></div>
-  <p class="meta">應收 NT$ ${fmt(gq)}・<b style="color:var(--coral)">未收 NT$ ${fmt(gu)}</b>・預估賺 NT$ ${fmt(gp)}</p>
-  <ul class="chk">${arr.map(b=>{const c=bCalc(b);return `<li style="flex-wrap:wrap" class="${b.stat==='買不到'?'done':''}"><div style="flex:1 1 240px"><span style="font-weight:700">${esc(b.item)}</span> ×${c.q} <span class="tag ${b.kind==='c'?'eat':''}">${KIND[b.kind]||'一般'}</span>${b.shop?`<span class="meta">${esc(b.shop)}</span>`:''}
-   <div class="meta">${c.p?`含稅 ¥${fmt(c.p)}／未稅 ¥${fmt(c.pre)}・×${qrate()} NT$ ${fmt(c.x)}・報價 NT$ ${fmt(c.qu)}${c.q>1?`×${c.q}＝NT$ ${fmt(c.qt)}`:''}・<b>賺 NT$ ${fmt(c.profit)}</b>${b.tf?`・免稅退 ¥${fmt(c.refund)}`:''}`:'還沒填價錢'}${b.pay?`・${esc(b.pay)}`:''}${b.src?`・來源 ${esc(b.src)}`:''}${b.note?`・${esc(b.note)}`:''}</div></div>
-   <select data-st="${esc(b.id)}" aria-label="狀態" style="width:auto">${BST.map(x=>`<option ${x===b.stat?'selected':''}>${x}</option>`).join('')}</select>
-   <label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--ink);font-size:15px"><input type="checkbox" data-paid="${esc(b.id)}" ${b.paid?'checked':''} style="width:22px;height:22px;min-height:0">已收款</label>
-   <button class="btn" data-edit="${esc(b.id)}">修改</button><button class="btn" data-bdel="${esc(b.id)}">刪除</button></li>`}).join('')}</ul></div>`}).join('')||'<div class="card"><p class="meta">還沒有代購項目。上面新增第一筆吧。</p></div>';
- bPrev();
-}
-function buyOp(b){const c=bCalc(b);return {action:'buy',x:{...b,pre:c.pre,x24:c.x,qu:c.qu,qt:c.qt,costN:c.costN,profit:c.profit}}}
-function saveBuy(b){b.ts=b.ts||new Date().toISOString();const i=buys.findIndex(x=>x.id===b.id);if(i<0)buys.push(b);else buys[i]=b;LS.set('buys',buys);renderBuy();push(buyOp(b))}
-function resetBF(){bedit=null;qManual=false;$('#bf').reset();$('#bqty').value=1;$('#bx').value='';$('#bsave').textContent='新增';$('#bftitle').textContent='新增代購';$('#bcancel').style.display='none';bPrev()}
-$('#bf').addEventListener('submit',e=>{e.preventDefault();const who=$('#bwho').value.trim(),item=$('#bitem').value.trim();if(!who||!item)return;
- const old=bedit?buys.find(x=>x.id===bedit):null;
- saveBuy({id:old?old.id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),who,src:$('#bsrc').value.trim(),item,kind:$('#bkind').value,qty:Math.max(1,+$('#bqty').value||1),price:+$('#bprice').value||0,pre:+$('#bpre').value||0,quote:+$('#bquote').value||0,shop:$('#bshop').value.trim(),pay:$('#bpay').value,tf:$('#btf').value==='1',stat:$('#bstat').value,paid:old?!!old.paid:false,note:$('#bnote').value.trim(),ts:old?old.ts:''});
- const kw=who,ks=$('#bsrc').value,kp=$('#bpay').value;resetBF();$('#bwho').value=kw;$('#bsrc').value=ks;$('#bpay').value=kp;$('#bitem').focus()});
-$('#bcancel').addEventListener('click',resetBF);
-$('#qsave').addEventListener('click',()=>{const r=+$('#qrate').value,c=$('#qcig').value;if(r>0)st.qrate=r;if(c!==''&&!isNaN(+c))st.qcig=+c;saveSt();renderBuy();bFormAuto()});
-$('#bfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bfil=b.textContent;renderBuy()});
-$('#blist').addEventListener('change',e=>{const t=e.target;const id=t.dataset.st||t.dataset.paid;const b=buys.find(x=>x.id===id);if(!b)return;
- if(t.dataset.st)b.stat=t.value;else b.paid=t.checked;saveBuy({...b})});
-$('#blist').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.edit){const b=buys.find(x=>x.id===t.dataset.edit);if(!b)return;const c=bCalc(b);bedit=b.id;$('#bwho').value=b.who;$('#bsrc').value=b.src||'';$('#bitem').value=b.item;$('#bkind').value=b.kind||'g';$('#bqty').value=b.qty;$('#bprice').value=b.price||'';$('#bpre').value=b.price?c.pre:'';$('#bx').value=b.price?c.x:'';$('#bquote').value=c.p?c.qu:'';qManual=!!(c.p&&c.qu!==c.auto);$('#bshop').value=b.shop||'';$('#bpay').value=b.pay||'現金';$('#btf').value=b.tf?'1':'0';$('#bstat').value=b.stat;$('#bnote').value=b.note||'';$('#bsave').textContent='儲存修改';$('#bftitle').textContent='修改代購';$('#bcancel').style.display='';bPrev();$('#bf').scrollIntoView({behavior:'smooth',block:'center'});return}
- if(t.dataset.bdel){if(t.dataset.c!=='1'){t.dataset.c='1';t.textContent='確定刪除？';setTimeout(()=>{if(t.isConnected){t.dataset.c='';t.textContent='刪除'}},3000);return}
-  buys=buys.filter(x=>x.id!==t.dataset.bdel);LS.set('buys',buys);renderBuy();push({action:'buydel',id:t.dataset.bdel});return}
- if(t.dataset.copy){const w=t.dataset.copy;const arr=buys.filter(b=>b.who===w);const ok=arr.filter(b=>b.stat!=='買不到');
-  const lines=[`${w} 的沖繩代購明細`,...arr.map(b=>{const c=bCalc(b);return b.stat==='買不到'?`・${b.item} ×${c.q}（買不到，不收錢）`:`・${b.item} ×${c.q}　NT$ ${fmt(c.qt)}${b.stat==='待買'?'（還沒買）':''}`}),`合計 NT$ ${fmt(ok.reduce((s,b)=>s+bCalc(b).qt,0))}`];
-  const un=ok.filter(b=>!b.paid).reduce((s,b)=>s+bCalc(b).qt,0);if(un)lines.push(`尚未付款 NT$ ${fmt(un)}`);
-  try{await navigator.clipboard.writeText(lines.join('\n'));t.textContent='已複製，貼到 LINE 就好'}catch(err){t.textContent='複製失敗，請再按一次'}
-  setTimeout(()=>{if(t.isConnected)t.textContent='複製明細給 '+w},2500)}});
-
-/* ===== 想買的東西 ===== */
-let wants=LS.get('wants',[]),wfil='全部',wedit=null;
-if(!wants.length&&!LS.get('wantInit',false)){wants=(st.shop&&st.shop.length?st.shop.map(x=>({id:'w_'+x.id,item:x.t,done:!!x.done})):SHOP0.map((t,i)=>({id:'w_s'+i,item:t,done:false}))).map(w=>({forWho:'自己',ch:'',kind:'g',qty:1,price:0,pre:0,pay:'',note:'',ts:'',...w}));LS.set('wants',wants);LS.set('wantInit',true)}
-linkPrice('#wprice','#wpre','#wkind');
-const wCalc=w=>{const q=Math.max(1,+w.qty||1),p=+w.price||0;return {q,p,pre:+w.pre||(p?preOf(p,w.kind):0),tot:p*q}};
-function wantOp(w){const c=wCalc(w);return {action:'want',x:{...w,pre:c.pre,tot:c.tot,ntd:nt(c.tot)}}}
-function renderWant(){
- const L=[...wants].sort((a,b)=>String(a.forWho).localeCompare(String(b.forWho),'zh-Hant')||String(a.ts).localeCompare(String(b.ts)));
- const tot=L.reduce((s,w)=>s+wCalc(w).tot,0),bought=L.filter(w=>w.done).reduce((s,w)=>s+wCalc(w).tot,0);
- $('#wkpi').innerHTML=`<div>預計花費<b>¥${fmt(tot)}</b><span class="meta">約 NT$ ${fmt(nt(tot))}・${L.length} 項</span></div><div>已買<b>${L.filter(w=>w.done).length} 項</b><span class="meta">¥${fmt(bought)}（約 NT$ ${fmt(nt(bought))}）</span></div><div>還沒買<b>${L.filter(w=>!w.done).length} 項</b></div>`;
- const fs=['全部','還沒買',...new Set(L.map(w=>w.forWho||'自己'))];if(!fs.includes(wfil))wfil='全部';
- $('#wfil').innerHTML=fs.map(p=>`<button class="${p===wfil?'on':''}">${esc(p)}</button>`).join('');
- const groups={};L.filter(w=>wfil==='全部'||(wfil==='還沒買'?!w.done:(w.forWho||'自己')===wfil)).forEach(w=>(groups[w.forWho||'自己']=groups[w.forWho||'自己']||[]).push(w));
- $('#wlist2').innerHTML=Object.entries(groups).map(([f,arr])=>`<div class="card"><h3>買給 ${esc(f)}</h3><p class="meta">${arr.length} 項・約 ¥${fmt(arr.reduce((s,w)=>s+wCalc(w).tot,0))}</p><ul class="chk">${arr.map(w=>{const c=wCalc(w);return `<li style="flex-wrap:wrap" class="${w.done?'done':''}"><input type="checkbox" data-wd="${esc(w.id)}" ${w.done?'checked':''} aria-label="已買"><div style="flex:1 1 220px"><span style="font-weight:700">${esc(w.item)}</span>${c.q>1?` ×${c.q}`:''}<div class="meta">${w.ch?`${esc(w.ch)}・`:''}${c.p?`含稅 ¥${fmt(c.p)}／未稅 ¥${fmt(c.pre)}${c.q>1?`・小計 ¥${fmt(c.tot)}`:''}（約 NT$ ${fmt(nt(c.tot))}）`:'價錢未填'}${w.pay?`・${esc(w.pay)}`:''}${w.note?`・${esc(w.note)}`:''}</div></div><button class="btn" data-wedit="${esc(w.id)}">修改</button><button class="btn" data-wdel="${esc(w.id)}">刪除</button></li>`}).join('')}</ul></div>`).join('')||'<div class="card"><p class="meta">清單是空的。</p></div>';
-}
-function saveWant(w){w.ts=w.ts||new Date().toISOString();const i=wants.findIndex(x=>x.id===w.id);if(i<0)wants.push(w);else wants[i]=w;LS.set('wants',wants);renderWant();if(typeof renderRec==='function')renderRec();push(wantOp(w))}
-function resetWF(){wedit=null;$('#wf').reset();$('#wqty').value=1;$('#wfor').value='自己';$('#wsave').textContent='新增';$('#wftitle').textContent='新增想買的東西';$('#wcancel').style.display='none'}
-$('#wf').addEventListener('submit',e=>{e.preventDefault();const item=$('#witem').value.trim();if(!item)return;const old=wedit?wants.find(x=>x.id===wedit):null;
- saveWant({id:old?old.id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),item,forWho:$('#wfor').value.trim()||'自己',ch:$('#wch').value.trim(),kind:$('#wkind').value,qty:Math.max(1,+$('#wqty').value||1),price:+$('#wprice').value||0,pre:+$('#wpre').value||0,pay:$('#wpay').value,done:old?!!old.done:false,note:$('#wnote').value.trim(),ts:old?old.ts:''});
- const kf=$('#wfor').value,kp=$('#wpay').value;resetWF();$('#wfor').value=kf;$('#wpay').value=kp;$('#witem').focus()});
-$('#wcancel').addEventListener('click',resetWF);
-$('#wfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wfil=b.textContent;renderWant()});
-$('#wlist2').addEventListener('change',e=>{const w=wants.find(x=>x.id===e.target.dataset.wd);if(w){w.done=e.target.checked;saveWant({...w})}});
-$('#wlist2').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.wedit){const w=wants.find(x=>x.id===t.dataset.wedit);if(!w)return;const c=wCalc(w);wedit=w.id;$('#witem').value=w.item;$('#wfor').value=w.forWho||'自己';$('#wch').value=w.ch||'';$('#wkind').value=w.kind||'g';$('#wqty').value=w.qty||1;$('#wprice').value=w.price||'';$('#wpre').value=w.price?c.pre:'';$('#wpay').value=w.pay||'現金';$('#wnote').value=w.note||'';$('#wsave').textContent='儲存修改';$('#wftitle').textContent='修改想買的東西';$('#wcancel').style.display='';$('#wf').scrollIntoView({behavior:'smooth',block:'center'});return}
- if(t.dataset.wdel){if(t.dataset.c!=='1'){t.dataset.c='1';t.textContent='確定刪除？';setTimeout(()=>{if(t.isConnected){t.dataset.c='';t.textContent='刪除'}},3000);return}
-  wants=wants.filter(x=>x.id!==t.dataset.wdel);LS.set('wants',wants);renderWant();push({action:'wantdel',id:t.dataset.wdel})}});
-
-/* ===== 網友推薦（Threads 聊天室整理） ===== */
-const RP=['@roolez553/post/Dei55BlGDod','@hsuann07/post/DeHUBiREqJI','@okinawaguide_leo/post/Det8FnVmT_F','@nanatsai_07/post/DeuKtacE786','@nadia01222003/post/DeuKm_mGODb','@foodtaitai_0318/post/De0W5-Jk2Hq','@huikai0413/post/De5v6jTmc1D','@lididi11230/post/DfCuqXhEi2U','@love__.0909/post/DfDt_zuk8dr','@coupon.jp/post/DfE_EumiZQF','@mini_shiuan/post/DfCBuAqnxpw','@taiwaneseinokinawa/post/DfHmmx1E_og','@rita___en/post/DfJBtoao23G','@mia7779500/post/DfMCmgHkZHR','@gojp_tw/post/DfN8ELIkmBj','@__since.1997/post/DfUpXZqGeZa','@puffdai/post/DfZ8JHCkilg','@liguoguo461/post/DfaF7CVkxBS','@ichimaru_hana/post/DftOsR9n300','@kareno_ochen/post/Dfv0Jm8GNOO','@yuva760304/post/DfwP9C6EY0n','@shengss1102/post/Dfw_7GHHWEa','@xmc.__/post/DfzIgAUmC42','@bunkaya.z/post/DfyoRphE-xz','@ch1ng1998___/post/Dfz0ZrnkwEP','@donkidonki7788/post/Df1ztPWmqJ-','@yong_sus23/post/Df4Ofz9mdMG','@fta8716/post/Df52Zhoksow','@_bunny_.1999/post/Df44ER3mkDo','@lingliu809/post/Df6QQ3XmVI4','@monabling/post/Df6hpe_kz6t','@hh__0625/post/Df85zKMI8Cw','@susufufu.bb/post/Df9JTnoIMiV','@ayui.njapan/post/Df9fhJ6E8qK','@ru.by.0522/post/DgAp6a2IyRN','@ru.by.0522/post/DgAq76qI2Nl','@ru.by.0522/post/DgA9raEk2zM','@only.chh/post/DgH1aCPk6jZ','@yy.ycs/post/DgHoLMwoz4-','@juma_buy/post/DgKiWbxiKSe','@tsubasa_shiina/post/DgPE2ihmtNH','@q2160216/post/DgM_ixfk-dS','@ruanmianmian559/post/DgOiJ8HEjwh','@yushop_1218/post/DgeaJw8ETZg','@yolo.diary_/post/Dge7JyBk4Sh','@lori.fkp/post/Dgc5kzXk94X','@queeniebaby422/post/Dgc1DKSHxfH','@roolez553/post/DghVZ_QmPYe','@cookie__nini/post/DgfWCYdEjHm','@qq091010/post/De3HCl3nWxj','@fta8716/post/DOfBR4cEulf','@qinjiaqi161/post/Dgh8yxPE4nT','@kodootv/post/DgjsZOgDZf-','@foodie__online/post/DQUHhoDkluL'];
-// [類型, 分類, 名稱, 地區, 說明, 標記(p=行程中 h=飯店附近 m=多人推), 地圖查詢字, 來源編號]
-const REC=[
-['吃','燒肉','炭火焼肉ぶち（Buchi）','縣廳前・國際通','住沖繩的台灣人列為「偶爾犒賞自己」的店，另外兩篇也點名推薦。','hm','炭火焼肉ぶち 那覇',[1,2,11,44]],
-['吃','燒肉','燒肉神社','國際通','兩篇推薦，覺得琉球の牛失望的人改推這家。','hm','焼肉神社 那覇',[1,15]],
-['吃','燒肉','肉匠將（石垣牛）','縣廳前旁邊','網友今年二訪，石垣牛很厲害，壽喜燒、涮涮鍋、燒肉三種可選。','h','肉匠 将 那覇 石垣牛',[15]],
-['吃','燒肉','焼肉ホルモン のぼり苑 久茂地店','縣廳前','在地人推的「偶爾犒賞自己」選擇。','h','焼肉ホルモン のぼり苑 久茂地',[11]],
-['吃','燒肉','我那霸燒肉店','縣廳前','不吃牛的人可以來，在地人推薦。','h','我那覇焼肉店',[11]],
-['吃','燒肉','焼肉ここから','國際通','網友說肉飯好吃到隔天又專程去外帶。','h','焼肉ここから 国際通り',[2]],
-['吃','燒肉','燒肉五苑','你排的是北谷店','在地人說古島店是平價吃到飽、不限時。你 12/19 晚餐就排這家（北谷店）。','p','焼肉五苑 北谷店',[11]],
-['吃','燒肉','極上牛','小祿','兩篇推薦，在地人說是「單點高級感」。','m','極上牛 小禄',[1,11]],
-['吃','燒肉','燒肉本部牧場','本部・那霸','三篇提到，在地人評「品質穩定」。','m','焼肉もとぶ牧場',[1,8,11]],
-['吃','燒肉','燒肉 Gotch','小祿','在地人說是「平價到不行」的吃到飽。','','焼肉ごっち 小禄',[11]],
-['吃','燒肉','康八','那霸','網友說價格認真貴，但每一款都好吃。','','康八 那覇 焼肉',[15]],
-['吃','燒肉','敍敍苑','歌町・PARCO CITY 3F','兩篇提到，在地人推午餐簡單吃。','m','叙々苑 那覇',[1,11]],
-['吃','燒肉','七輪燒肉安安','牧志','在地學生和家庭最常去的平價燒肉。','','七輪焼肉安安 牧志',[11]],
-['吃','燒肉','石垣牛火鍋：康（波之上神宮前店）','波上宮門口','日幣 3,000 多就吃得到石垣牛火鍋，網友很驚艷。你的餐廳清單也有列這家。','','和牛すき焼きと牛骨ラーメン 康 波之上',[49]],
-['吃','阿古豬','百年古家 大家','名護','三篇提到。風景美、用餐環境好，但價位不便宜。','m','百年古家 大家',[0,47,50]],
-['吃','阿古豬','Chabu 阿古豬涮涮鍋','那霸','兩篇提到。好吃、可以網路預約，價位比預期高一點。','m','Chabuton 那覇 アグー しゃぶしゃぶ',[20,50]],
-['吃','阿古豬','金武アグーと山城牛のしゃぶしゃぶ琉球','國際通','網友推薦國際通上的阿古豬＋山城牛涮涮鍋。','h','金武アグーと山城牛のしゃぶしゃぶ琉球 国際通り',[50]],
-['吃','阿古豬','金武本店阿古豬涮涮鍋、又吉牧場、百名伽月','北部・南部','美食攻略列出的阿古豬名店。','','金武 アグー しゃぶしゃぶ 本店',[0,47]],
-['吃','海鮮','泊港魚市場','那霸','網友評「內行人級」：生魚片最新鮮，黑鮪魚、旗魚價格合理。','m','泊いゆまち',[2,6,44]],
-['吃','海鮮','糸滿魚市場','糸滿','規劃最好、座位舒服；16 點左右很多店半價。網友提醒部分熟食不是日本產。','m','糸満漁業協同組合 お魚センター',[6,20]],
-['吃','海鮮','奧武島鮮魚市場＋天婦羅','南城・奧武島','生魚片和魚湯 CP 值高，島上天婦羅一份才 100 多日圓。','','奥武島 いまいゆ市場',[6]],
-['吃','海鮮','第一牧志公設市場','國際通','觀光客價，可以當初體驗；有人推裡面的豬排。','mh','第一牧志公設市場',[0,3,6]],
-['吃','海鮮','迴轉壽司市場','泡瀨','網友美食清單裡的一站。你 12/19 午餐排的就是這家。','p','グルメ回転寿司市場 泡瀬店',[20]],
-['吃','在地料理','ラーメンちゃんや（CHANYA）','牧志・國際通','網友「願意為了它再飛沖繩」的拉麵。你 12/18 宵夜就排這家。','ph','ラーメンちゃんや 那覇',[44]],
-['吃','在地料理','通堂拉麵 小祿本店','小祿','同一篇「願意為了它再飛沖繩」清單裡的豚骨拉麵。','','通堂 小禄本店',[44]],
-['吃','在地料理','ISSHINTEI 壽喜燒・涮涮鍋','那霸','同一篇清單裡的和牛壽喜燒（店名從照片標籤看到）。','','ISSHINTEI 那覇 すき焼き',[44]],
-['吃','在地料理','KIJIMUNA TERRACES（塔可飯蛋包）','瀨長島','海景露台吃塔可飯蛋包飯。你 12/20 傍晚會到瀨長島。','p','キジムナー 瀬長島',[44]],
-['吃','在地料理','暖暮拉麵','那霸・名護','四篇都提到。','m','ラーメン暖暮',[0,8,20,47]],
-['吃','在地料理','豬肉蛋飯糰 POTAMA','牧志市場','三篇提到，有人特別推炸蝦口味。','mh','ポークたまごおにぎり本店',[0,3,47]],
-['吃','在地料理','琉家本店（拉麵）','國際通','國際通美食合集推薦。','h','琉家 本店',[2]],
-['吃','在地料理','花笠食堂、三笠食堂','那霸','兩篇美食攻略都列入那霸小吃。','m','花笠食堂',[0,47]],
-['吃','在地料理','傑克牛排（Jack\'s Steak House）','那霸','三篇提到的老牌牛排館。','m','ジャッキーステーキハウス',[0,20,47]],
-['吃','在地料理','Uguisu 串燒','那霸','網友推雞湯拉麵。','','うぐいす 那覇 焼き鳥',[3]],
-['吃','在地料理','岸本食堂','本部','美食攻略列入的沖繩麵老店。','','岸本食堂',[0]],
-['吃','在地料理','いかり屋（家常料理）、Cafe Hidamari','那霸','網友美食清單裡的家常料理和韓式冷麵套餐。','','いかり屋 那覇',[20]],
-['吃','在地料理','iias 豐崎 沖繩麵＋咖哩套餐','iias 豐崎','普通份 ¥1,050；特製牛肉蛋黃丼 ¥2,178。假日中午停車場滿，早點到。','p','iias沖縄豊崎',[40]],
-['吃','在地料理','古宇利島 KOURI SHRIMP 蝦蝦飯','古宇利島','三篇提到。11 點一開門就到比較不用排，三樓有海景露台。','m','KOURI SHRIMP',[2,8,41,44]],
-['吃','在地料理','那霸機場 北海道湯咖哩、網紅飯糰','那霸機場','美食合集推薦的機場美食。','','那覇空港 スープカレー',[2]],
-['吃','美式','A&W、Seaside Drive-In、Taco Rice Cafe','美國村・北谷','兩篇美食攻略都列入的美式經典。','m','A&W 美浜店',[0,47]],
-['吃','美式','JEF BURGER、Jetta Burger、King Tacos','北谷・讀谷','網友推薦的漢堡和塔可飯。','','JEF 豊見城',[2,8,47]],
-['吃','甜點咖啡','oHacorte 水果塔','港川','三篇提到。你 12/21 下午排了。','pm','oHacorte 港川本店',[0,20,47,44]],
-['吃','甜點咖啡','Houki Boshi 可麗露','港川','網友推薦；也有人覺得偏油。你 12/21 下午排了。','p','ほうき星 港川',[20,38]],
-['吃','甜點咖啡','三矢本舖 沙翁、許田休息站天婦羅','許田','網友美食清單裡的一站。你 12/19 上午排了。','p','道の駅許田',[20]],
-['吃','甜點咖啡','Blue Seal 冰淇淋','各地','三篇提到。','m','ブルーシール',[0,20,47]],
-['吃','甜點咖啡','瀨長島：珊瑚咖啡黑糖刨冰、Taco Rice＋草莓果昔','瀨長島','兩篇推薦。你 12/20 傍晚排了瀨長島。','pm','瀬長島ウミカジテラス',[2,20,44]],
-['吃','甜點咖啡','BANTA CAFE by Hoshino Resorts','讀谷','兩篇推薦。海景超美，坐戶外也不熱，還能走下沙灘；Google 評分 4.5、一人約 ¥1,000–2,000。','m','BANTA CAFE by Hoshino Resorts',[4,16]],
-['吃','甜點咖啡','Beans Store','港川','網友清單裡的咖啡店，就在港川。你 12/21 下午會到港川外人住宅。','p','Beans Store 港川',[44]],
-['吃','甜點咖啡','LITOR（起司蛋糕、布丁）','那霸','網友清單裡的咖啡甜點店。','','LITOR 那覇',[44]],
-['吃','甜點咖啡','Turner Coffee（奶茶）','波上宮附近','網友推奶茶控必喝，可以拍完波上宮再走過去。','','Turner Coffee 那覇',[16]],
-['吃','甜點咖啡','Smoothie Boo 水果奶昔','美國村','美國村推薦。你 12/19 傍晚會去美國村。','p','Smoothie Boo 北谷',[2]],
-['吃','甜點咖啡','Jimmy\'s 蛋糕','各地','美食攻略列入的甜點。','','ジミー 那覇',[47]],
-['吃','甜點咖啡','鹽屋 冰淇淋','宮城島・各地','網友美食清單推薦。','','ぬちまーす 塩屋 アイス',[20]],
-['吃','甜點咖啡','Pain de kaito（麵包店）','往美麗海途中','麵包控推鹽可頌、無花果歐包。','','Pain de kaito',[28]],
-['吃','甜點咖啡','那霸機場 ミレメーレ 蘋果派','那霸機場','可以帶回台灣，原味最推。你 12/22 回程可以買。','pm','ミレメーレ 那覇空港',[19,20]],
-['吃','超商','7-11 果實冰、全家果實冰','超商','兩篇推薦，日本比台灣便宜很多。','m','',[3,53]],
-['吃','超商','7-11 巧克力豆腐棒、LAWSON 炸雞','超商','網友推薦的超商必吃。','','',[20,53,36]],
-['吃','超商','The Creamy Tea、明治咖啡牛奶、sof\' 冰淇淋','超商','「Threads 重度使用者的日本」清單裡的超商飲料和冰淇淋。','','',[48]],
-['吃','超商','LAWSON GODIVA 巧克力蛋糕捲、岩泉優格','超商','同一份清單；留言也推 7-11 的井村屋冰品和大谷翔平優格。','','',[48]],
-['吃','超商','7-11 巧克力脆餅（しみこみチョコラスク）、巧克力洋芋片','7-11','同一份清單裡的 7-11 零食。','','',[48]],
-['買','伴手禮','雪鹽餅乾、雪鹽','各地','兩篇推薦，送同事不會出錯；也有人覺得偏甜。','m','',[3,45,38]],
-['買','伴手禮','御菓子御殿 紅芋塔','國際通','兩篇攻略推薦；有人覺得普通，見仁見智。','m','御菓子御殿 国際通り松尾店',[0,3,38]],
-['買','伴手禮','金楚糕（ちんすこう）','各地','傳統餅乾，口味多、好分送。','m','',[3,42]],
-['買','伴手禮','南風堂 辣味蝦餅','國際通・各地','小盒平均約 ¥700，比這貴就別買；網友拿它當各店的比價標準。','','',[18]],
-['買','伴手禮','花生豆腐（ジーマーミ豆腐）','San-A 那霸 Main Place','超市賣得比國際通便宜一點。','','サンエー那覇メインプレイス',[18,44]],
-['買','伴手禮','苦瓜乾','各地','¥600 算合理價，¥800–900 就是貴的；機場有更便宜的。','','',[18]],
-['買','伴手禮','ほりにし 萬用調味粉（万能／旨辛）','AEON 來客夢 1F 超市最裡面','很多人在找的戶外萬用調味粉，AEON 來客夢有一整排；網友說比較貴，但外面很難買到。你 12/19 會去。','p','イオンモール沖縄ライカム',[30]],
-['買','伴手禮','石垣島辣油、泡盛、Orion 啤酒','各地','網友必買清單，辣油回購率最高。','','',[3]],
-['買','伴手禮','那霸機場 蘋果派','那霸機場','可以帶回台灣。','p','ミレメーレ 那覇空港',[19]],
-['買','紀念品','西來院達摩寺 透明御守','首里','網友說超美的透明御守，首里站走路約 5 分鐘。你 12/20 上午有排。','p','西来院 達磨寺',[5]],
-['買','紀念品','國際通 立體磁鐵（風獅爺、沖繩美食造型）','國際通','磁鐵控必買。','h','国際通り',[45]],
-['買','紀念品','美麗海水族館 透明御守','國際通專賣店','陽光下會透光；沒去水族館的話，國際通也有專賣店。','h','美ら海水族館 国際通り',[45]],
-['買','紀念品','oHacorté 水果塔扭蛋','那霸機場','一套 5 款，跟店員買代幣就能轉。','p','oHacorte 那覇空港',[45]],
-['買','紀念品','嘉数商会 貓咪毛巾','國際通','小毛巾 ¥500、大毛巾 ¥1,000 起，只收日幣；店裡有貓。','h','嘉数商会 国際通り',[32]],
-['買','紀念品','文化屋雜貨店','國際通（久茂地 3-2-24）','沖繩限定角色周邊、日本雜貨。','h','文化屋雑貨店 那覇',[23]],
-['買','紀念品','黑皮 Hello Kitty、三麗鷗','唐吉訶德 國際通店','國際通尾端那家唐吉訶德有 4 層，3F 半層都是三麗鷗。','h','ドン・キホーテ 国際通り店',[25]],
-['買','藥妝日用','開架彩妝（canmake、Cezanne）','PARCO CITY 1F 松本清','網友說這裡最齊。你 12/21 會去 PARCO CITY。','p','サンエー浦添西海岸 PARCO CITY',[3]],
-['買','藥妝日用','防曬（ANESSA、ALLIE）','藥妝店','日本買便宜一大截；大國藥妝有時比唐吉訶德便宜，同款先比價。','','',[3]],
-['買','藥妝日用','唐吉訶德 壺川店','壺川','比國際通店好逛、不擠；消費 ¥1,000 可以折抵停車。你 12/20 有排 MEGA 唐吉訶德壺川店。','pm','MEGAドン・キホーテ 那覇壺川店',[16,18,21,34]],
-['買','藥妝日用','UHA 味覺糖 グミサプリ（營養補充軟糖）','藥妝店・唐吉訶德','兩篇影片都拍到。有鐵、DHA、維他命等口味，藥妝店約 ¥330 起。','m','',[35,52]],
-['買','藥妝日用','Ribbon Cherry 玻璃髮梳、melt 洗髮系列、暖暖包','藥妝店','「Threads 重度使用者的日本」清單裡的藥妝好物，髮梳約 ¥2,970。','','',[48]],
-['買','藥妝日用','Bic Camera 買藥妝','國際通・iias','Bic 宣布新制不收退稅手續費，可以退滿 10%，還能用 95 折券。','','ビックカメラ 那覇',[14]],
-['買','藥妝日用','tutuanna 保暖襪、3COINS 真空袋、茅乃舍高湯','各地','日本必買清單。tutuanna 你排在 12/20 AEON 那霸。','p','',[46]],
-['買','親子玩具','麵包超人、Tomica','山田電機 那霸本店','兩篇推薦。麵包超人烤箱價差 ¥1,000 以上；外盒拆掉只帶玩具省行李。你 12/21 有排。','pm','ヤマダデンキ テックランド那覇本店',[7,12]],
-['買','親子玩具','阿卡將（貝親吸鼻器）','PARCO CITY 2F','吸鼻器可以囤貨；旁邊的玩具店和賣店常有特價出清。','p','アカチャンホンポ サンエー浦添西海岸',[7]],
-['買','親子玩具','Birthday 童裝','北谷附近','衣服便宜隨便買；退稅要自己上網申請。你 12/19 有排。','p','バースデイ 北谷',[7]],
-['買','親子玩具','寶可夢中心','AEON 來客夢','店內可以直接辦退稅。你 12/19 會去。','p','ポケモンセンターオキナワ',[24]],
-['買','鞋服','HOKA','SPORTS DEPO 天久店／具志川店','結帳前出示 Alpen 優惠券＋護照。','m','スポーツデポ 天久店',[17,51]],
-['買','鞋服','mont-bell 戶外用品','AEON 來客夢','比台灣便宜。','p','mont-bell イオンモール沖縄ライカム',[3]],
-['買','鞋服','思夢樂、Avail（平價服飾）','各地（自駕）','臨時要補長袖可以來挖寶。','','しまむら 那覇',[31]],
-['買','鞋服','かりゆし 花襯衫','國際通','沖繩在地正式服裝，去海邊穿也好看。','h','',[3]],
-['技巧','退稅','當地要吃的東西分開結帳','—','新制同一張收據少帶一件，整張都不能退。要在沖繩吃掉、用掉的另外結帳。','m','',[26,22]],
-['技巧','退稅','AEON 來客夢怎麼退稅','AEON 來客夢','店員在櫃上借護照登記就不用再跑櫃台。被叫去服務台的，要請店員在收據背面蓋章，再帶商品、收據、護照去 1F 統一櫃台（JPrefund）；收據印 AEON 的去 AEON STYLE 2F（手續費 1.5%）。蓋章前別拆袋。','p','',[22,24]],
-['技巧','退稅','ASHIBINAA Outlet 退稅','ASHIBINAA','79 家裡 58 家店內直接辦；adidas、ABC-MART、BEAMS、THE NORTH FACE 等 21 家要自己拿去 2F 櫃台，同天可合併滿 ¥5,000，收 2.5% 手續費，只能當天辦、20:00 關。','p','あしびなー',[39]],
-['技巧','付款','¥10,000 以上記得帶實體卡','—','很多店單筆超過一萬日圓不能用電子支付（Apple Pay 也不行）。','','',[3]],
-['技巧','付款','結帳前看一下價格','—','有網友遇過標價 ¥600、結帳變 ¥620。','','',[18]],
-['技巧','省錢','電子優惠券','唐吉訶德、藥妝、Bic','結帳前出示就能再打折，不影響退稅。','m','',[21,25,29,14]],
-['技巧','開車','國際通停車：Kinjo Parking','國際通（一蘭拉麵旁巷子）','半小時 ¥100，離國際通很近；大車不好停。','h','Kinjo Parking 那覇 国際通り',[37]],
-['技巧','開車','PARCO CITY、AEON 免停車費','PARCO CITY・AEON','免費停車，但退稅櫃台關得早，要留時間。','p','',[3]],
-['技巧','避雷','琉球の牛評價兩極','—','好幾個人說貴又普、肉多醃過偏膩；也有人覺得肉質不錯。','m','',[1,15]],
-['技巧','避雷','沖繩沒有鬼塚虎','—','想買 Onitsuka Tiger 的話，沖繩沒有門市。','','',[7]],
-['技巧','景點','首里城正殿 11/23 重新開放','首里','要先預約。','','首里城',[26]],
-['技巧','景點','避開人潮的時間','北部','美麗海中午到、15 點最多人；古宇利蝦蝦飯 11 點開門就去。','','',[41]]];
-const RIMG=[[27,'沖繩 24 小時超市（影片只拍到晴王麝香葡萄，沒拍到店名）'],[34,'2026 唐吉訶德戰利品（影片）']];
-let rtype='全部',rcat='全部',rflag='';
-const FLAG={p:['行程中','spot'],h:['飯店附近','car'],m:['多人推','eat']};
-function renderRec(){
- const types=['全部','吃','買','技巧'],tl={全部:'全部',吃:'必吃',買:'必買',技巧:'小技巧'};
- $('#rtype').innerHTML=types.map(t=>`<button data-t="${t}" class="${t===rtype?'on':''}">${tl[t]}（${t==='全部'?REC.length:REC.filter(r=>r[0]===t).length}）</button>`).join('');
- const cats=['全部',...new Set(REC.filter(r=>rtype==='全部'||r[0]===rtype).map(r=>r[1]))];if(!cats.includes(rcat))rcat='全部';
- $('#rcat').innerHTML=cats.map(c=>`<button data-c="${c}" class="${c===rcat?'on':''}">${c}</button>`).join('');
- $('#rflag').innerHTML=[['','不限'],['p','只看行程中'],['h','只看飯店附近'],['m','只看多人推']].map(([k,l])=>`<button data-f="${k}" class="${k===rflag?'on':''}">${l}</button>`).join('');
- const q=$('#rq').value.trim().toLowerCase();
- const L=REC.filter(r=>(rtype==='全部'||r[0]===rtype)&&(rcat==='全部'||r[1]===rcat)&&(!rflag||r[5].includes(rflag))&&(!q||(r[2]+r[3]+r[4]+r[1]).toLowerCase().includes(q)));
- const inWant=n=>wants.some(w=>w.item===n);
- $('#rlist').innerHTML=L.map((r,i)=>`<div class="card"><div class="meta">${r[0]==='技巧'?'小技巧':r[0]==='吃'?'必吃':'必買'}・${r[1]} ${[...r[5]].map(f=>`<span class="tag ${FLAG[f][1]}">${FLAG[f][0]}</span>`).join('')}</div><h3>${r[2]}${r[6]?mapA(r[6]):''}</h3><p style="margin:6px 0">${r[4]}</p>${r[3]&&r[3]!=='—'?`<div class="meta">📍 ${r[3]}</div>`:''}<div class="meta">來源：${r[7].map((n,j)=>`<a href="https://www.threads.com/${RP[n]}" target="_blank" rel="noopener">${RP[n].split('/')[0]}</a>`).join('、')}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" style="text-decoration:none" href="https://www.threads.com/${RP[r[7][0]]}" target="_blank" rel="noopener">看原文照片 ↗</a>${r[6]?`<a class="btn" style="text-decoration:none" href="${gm(r[6])}" target="_blank" rel="noopener">Google 地圖照片 ↗</a>`:''}</div>${r[0]==='買'?`<button class="btn" style="margin-top:8px" data-rw="${REC.indexOf(r)}" ${inWant(r[2])?'disabled':''}>${inWant(r[2])?'✓ 已在想買清單':'＋ 加到想買清單'}</button>`:''}</div>`).join('')||'<p class="meta">沒有符合的項目。</p>';
- $('#rimg').innerHTML='<ul style="padding-left:18px">'+RIMG.map(([n,t])=>`<li><a href="https://www.threads.com/${RP[n]}" target="_blank" rel="noopener">${t}</a>（${RP[n].split('/')[0]}）</li>`).join('')+'</ul>';
-}
-$('#rtype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rtype=b.dataset.t;rcat='全部';renderRec()});
-$('#rcat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rcat=b.dataset.c;renderRec()});
-$('#rflag').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rflag=b.dataset.f;renderRec()});
-$('#rq').addEventListener('input',renderRec);
-$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-rw]');if(!b)return;const r=REC[+b.dataset.rw];if(!r||wants.some(w=>w.item===r[2]))return;
- saveWant({id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),item:r[2],forWho:'自己',ch:r[3]==='—'?'':r[3],kind:r[1]==='伴手禮'?'f':'g',qty:1,price:0,pre:0,pay:'',done:false,note:'Threads 推薦',ts:''});renderRec()});
-
-/* ===== 我的優惠券圖（存在這支手機的 IndexedDB） ===== */
-const cpDB=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('oki_coupons',1);r.onupgradeneeded=()=>r.result.createObjectStore('img',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
-const cpTx=async(mode,fn)=>{const db=await cpDB();return new Promise((ok,no)=>{const t=db.transaction('img',mode);const st=t.objectStore('img');const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})};
-let cpURLs=[];
-async function renderCoupons(){
- try{const all=(await cpTx('readonly',st=>st.getAll()))||[];cpURLs.forEach(u=>URL.revokeObjectURL(u));cpURLs=[];
-  all.sort((a,b)=>a.ts-b.ts);
-  $('#cplist').innerHTML=all.map(c=>{const u=URL.createObjectURL(c.blob);cpURLs.push(u);return `<div class="card" style="margin:0;padding:10px"><img src="${u}" data-full="${u}" alt="優惠券" style="width:100%;border-radius:10px;cursor:zoom-in;background:#fff"><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><input data-cpname="${esc(c.id)}" value="${esc(c.name||'')}" placeholder="店名（例：唐吉訶德）" aria-label="優惠券名稱"><button class="btn" data-cpdel="${esc(c.id)}">刪除</button></div></div>`}).join('')||'<p class="meta">還沒有加入圖片。</p>';
- }catch(e){$('#cpst').textContent='這個瀏覽器不能存圖片（可能是無痕模式）。'}
-}
-$('#cpin').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;$('#cpst').textContent='加入中…';
- try{for(const f of fs){await cpTx('readwrite',st=>st.put({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:f.name.replace(/\.[^.]+$/,''),blob:f,ts:Date.now()}))}
-  $('#cpst').textContent=`已加入 ${fs.length} 張`;}catch(err){$('#cpst').textContent='存不進去，可能是手機空間不足或無痕模式。'}
- e.target.value='';renderCoupons()});
-$('#cplist').addEventListener('click',async e=>{const im=e.target.closest('[data-full]');if(im){$('#cpfullimg').src=im.dataset.full;$('#cpfull').style.display='flex';return}
- const d=e.target.closest('[data-cpdel]');if(!d)return;if(d.dataset.c!=='1'){d.dataset.c='1';d.textContent='確定？';setTimeout(()=>{if(d.isConnected){d.dataset.c='';d.textContent='刪除'}},3000);return}
- await cpTx('readwrite',st=>st.delete(d.dataset.cpdel));renderCoupons()});
-$('#cplist').addEventListener('change',async e=>{const i=e.target.closest('[data-cpname]');if(!i)return;const id=i.dataset.cpname,v=i.value.trim();
- const rec=await cpTx('readonly',st=>st.get(id));if(rec){rec.name=v;await cpTx('readwrite',st=>st.put(rec))}});
-const cpClose=()=>{$('#cpfull').style.display='none'};
-$('#cpclose').addEventListener('click',cpClose);$('#cpfull').addEventListener('click',e=>{if(e.target.id==='cpfull')cpClose()});
-addEventListener('keydown',e=>{if(e.key==='Escape')cpClose()});
-
-/* ===== 退稅計算 ===== */
-function taxCalc(){const p=+$('#taxin').value||0,r=+$('#taxk').value;const t=Math.floor(p*r/(100+r));const pre=p-t;
- $('#taxout').textContent='約 ¥'+fmt(t);
- $('#taxmeta').textContent=p?`≈ NT$ ${fmt(nt(t))}・未稅金額 ¥${fmt(pre)}${pre<5000?'（未滿 ¥5,000，這家店單筆不能退）':'（達到 ¥5,000 門檻）'}・實際可退金額會再扣店家或退稅公司的手續費`:'輸入金額看看';}
-$('#taxin').addEventListener('input',taxCalc);$('#taxk').addEventListener('change',taxCalc);
-
-/* 窄螢幕表格：每格加上欄位名稱 */
-const stackLabel=()=>document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(!c.dataset.l)c.dataset.l=h[i]||''}))});
-/* ===== 倒數 ===== */
-(()=>{const t0=new Date(2026,11,18),n=new Date();const d0=new Date(n.getFullYear(),n.getMonth(),n.getDate());const dd=Math.round((t0-d0)/864e5);
- $('#cd').innerHTML=dd>0?`出發倒數 <b>${dd}</b> 天`:dd>-5?`旅行第 <b>${1-dd}</b> 天，玩得開心！`:'旅程結束，歡迎回家';})();
-
-/* ===== 路由 ===== */
-const VIEWS=['plan','food','shop','rec','yen','weather','tax','coupon','money','buy','want','lists','info'];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'plan';
- document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});}
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-
-renderDays();renderFood();renderShop();renderYen();renderMoney();renderLists();renderBuy();renderWant();renderRec();route();stackLabel();renderCoupons();
-
-/* ===== Google 試算表同步 ===== */
-const SHEET_URL_IN_CODE='https://script.google.com/macros/s/AKfycbzIaymjAOcjTkoCEn4KRFjmkosQAPzmC8sfXO6hWPaedLF3iwC8jFxbVxRmbWybDf_YrQ/exec';  // 也可以直接把 Apps Script 網址貼在這兩個引號中間
-(()=>{const p=new URLSearchParams(location.search).get('sheet');if(p&&/^https:\/\/script\.google\.com\//.test(p)){LS.set('sheet',p);history.replaceState(null,'',location.pathname+location.hash)}})();
-const sheetUrl=()=>LS.get('sheet','')||SHEET_URL_IN_CODE;
-$('#surl').value=sheetUrl();
-let queue=LS.get('queue',[]),busy=false;
-const setSt=t=>{$('#syncst').textContent=t};
-function push(op){if(!sheetUrl())return;queue.push(op);LS.set('queue',queue);flush()}
-async function flush(){
- if(busy||!queue.length||!sheetUrl())return;busy=true;
- try{while(queue.length){const op=queue[0];
-   const TB=['buy','buydel','want','wantdel'];if(tblOld&&TB.includes(op.action)){const i=queue.findIndex(o=>!TB.includes(o.action));if(i<0)break;queue.push(...queue.splice(0,i));continue}
-   const r=await (await fetch(sheetUrl(),{method:'POST',body:JSON.stringify(op)})).json();
-   if(!r.ok){if(String(r.error).includes('unknown action')&&TB.includes(op.action)){tblOld=true;continue}throw new Error(r.error||'fail')}queue.shift();LS.set('queue',queue)}
-  setSt('✅ 已存到 Google 試算表，兩人看到的是同一份。');
- }catch(e){setSt(`⚠️ 目前連不上試算表，有 ${queue.length} 筆會在有網路時自動補存。`)}
- busy=false;
-}
-async function pull(){
- if(!sheetUrl()){setSt('還沒連上 Google 試算表，記帳先存在這台手機。');return}
- try{const r=await (await fetch(sheetUrl()+'?action=list&_='+Date.now())).json();
-  if(!r.ok)throw new Error(r.error||'fail');
-  const pendDel=new Set(queue.filter(o=>o.action==='del').map(o=>o.id));
-  const pendAdd=queue.filter(o=>o.action==='add').map(o=>o.e);
-  const nd=v=>{v=String(v??'');if(v==='pre'||/^\d{4}-\d{2}-\d{2}$/.test(v))return v;const d=new Date(v);return isNaN(d)?v:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-  const remote=(r.expenses||[]).filter(x=>x&&x.id&&!pendDel.has(String(x.id))).map(x=>({id:String(x.id),date:nd(x.date),name:String(x.name),amt:+x.amt||0,cat:String(x.cat),pay:String(x.pay),who:+x.who||0,split:x.split==='own'?'own':'split',ts:String(x.ts||'')}));
-  const ids=new Set(remote.map(x=>x.id));
-  const synced=LS.get('synced',{});
-  // 這台手機上、還沒上傳過的記錄補傳
-  exps.filter(x=>!ids.has(x.id)&&!synced[x.id]&&!pendAdd.some(p=>p.id===x.id)).forEach(x=>{queue.push({action:'add',e:x});pendAdd.push(x)});
-  LS.set('queue',queue);
-  exps=[...remote,...pendAdd.filter(x=>!ids.has(x.id))];
-  const sy={};exps.forEach(x=>sy[x.id]=1);LS.set('synced',sy);LS.set('exps',exps);
-  if(r.state&&typeof r.state==='object'&&!queue.some(o=>o.action==='state')){const d=r.state;
-   st={names:Array.isArray(d.names)&&d.names.length===2?d.names.map(String):st.names,checks:d.checks&&typeof d.checks==='object'?{...d.checks}:st.checks,shop:Array.isArray(d.shop)?d.shop.map(x=>({id:String(x.id),t:String(x.t),done:!!x.done})):st.shop,rate:+d.rate>0?+d.rate:0,qrate:+d.qrate>0?+d.qrate:0.24,qcig:d.qcig!==undefined&&!isNaN(+d.qcig)?+d.qcig:15};LS.set('state',st)}
-  else if(!r.state){queue.push({action:'state',state:st});LS.set('queue',queue)}
-  const KD=['g','f','c'];
-  const merge=(arr,cur,lsKey,syKey,addA,delA,map,op)=>{const pend=new Set(queue.filter(o=>o.action===delA).map(o=>o.id));const pb=queue.filter(o=>o.action===addA).map(o=>o.x||o.b);
-   const rb=arr.filter(x=>x&&x.id&&!pend.has(String(x.id))).map(map);const rid=new Set(rb.map(x=>x.id));const sy=LS.get(syKey,{});
-   cur.filter(x=>!rid.has(x.id)&&!sy[x.id]&&!pb.some(p=>p.id===x.id)).forEach(x=>{queue.push(op(x));pb.push(x)});LS.set('queue',queue);
-   const out=[...rb.map(x=>pb.find(p=>p.id===x.id)||x),...pb.filter(x=>!rid.has(x.id))];const s2={};out.forEach(x=>s2[x.id]=1);LS.set(syKey,s2);LS.set(lsKey,out);return out};
-  if(Array.isArray(r.buys)&&Array.isArray(r.wants)){tblOld=false;
-   buys=merge(r.buys,buys,'buys','bsynced','buy','buydel',x=>({id:String(x.id),who:String(x.who),src:String(x.src||''),item:String(x.item),kind:KD.includes(String(x.kind))?String(x.kind):'g',qty:+x.qty||1,price:+x.price||0,pre:+x.pre||0,quote:+x.quote||0,shop:String(x.shop||''),pay:String(x.pay||''),tf:x.tf===true,stat:BST.includes(String(x.stat))?String(x.stat):'待買',paid:x.paid===true,note:String(x.note||''),ts:String(x.ts||'')}),buyOp);
-   wants=merge(r.wants,wants,'wants','wsynced','want','wantdel',x=>({id:String(x.id),item:String(x.item),forWho:String(x.forWho||'自己'),ch:String(x.ch||''),kind:x.kind==='f'?'f':'g',qty:+x.qty||1,price:+x.price||0,pre:+x.pre||0,pay:String(x.pay||''),done:x.done===true,note:String(x.note||''),ts:String(x.ts||'')}),wantOp);}
-  else tblOld=true;
-  const okMsg=t=>tblOld?`⚠️ 試算表的 Apps Script 還是舊版，${t}先存在這台手機。更新 Apps Script 並部署新版本後，就會自動存到試算表。`:`✅ ${t}已存到 Google 試算表。`;
-  $('#buyst').textContent=okMsg('代購');$('#wantst').textContent=okMsg('想買清單');
-  renderMoney();renderLists();renderYen();renderBuy();renderWant();
-  setSt('✅ 已連上 Google 試算表，兩人看到的是同一份。');flush();
- }catch(e){setSt('⚠️ 目前連不上試算表，記帳先存在這台手機，有網路時會自動補存。請確認網址是「網頁應用程式」的 /exec 網址，存取權設為「所有人」。')}
-}
-$('#ssave').addEventListener('click',()=>{const v=$('#surl').value.trim();
- if(v&&!/^https:\/\/script\.google\.com\/.+\/exec/.test(v)){setSt('⚠️ 網址格式不對：要以 https://script.google.com/ 開頭、/exec 結尾。');return}
- LS.set('sheet',v);LS.set('synced',{});pull()});
-$('#sreload').addEventListener('click',pull);
-$('#scopy').addEventListener('click',async()=>{const u=sheetUrl();if(!u){$('#scopyst').textContent='請先貼上試算表網址並連線';return}
- const link=location.origin+location.pathname+'?sheet='+encodeURIComponent(u);
- try{await navigator.clipboard.writeText(link);$('#scopyst').textContent='已複製，用 LINE 傳給國修就好'}catch(e){$('#scopyst').textContent=link}});
-addEventListener('online',flush);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
-setInterval(()=>{if(!document.hidden)pull()},60000);
-pull();getRate();getWx();
-}
-</script>
+        // Form Submit Simulation
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            document.getElementById('rsvpForm').reset();
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
 </body>
 </html>
