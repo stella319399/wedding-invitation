@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stella & Hsiu Wedding Invitation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f7f5f0;
+            --text-color: #5a6058;
+            --accent-green: #8a9a86;
+            --light-green: #e2e7e1;
+            --warm-sage: #a3b19b;
+            --soft-rose: #d8c3bc;
+            --dark-text: #3c423b;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            box-shadow: 0 0 25px rgba(0,0,0,0.05);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hero / Cover Section */
+        .hero {
+            padding: 60px 20px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(226,231,225,0.4) 0%, rgba(255,255,255,1) 100%);
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 400;
+            color: var(--dark-text);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .hero-title span {
+            font-size: 2.2rem;
+            font-style: italic;
+            color: var(--soft-rose);
+            margin: 0 10px;
+        }
+
+        .wedding-date-hero {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: var(--accent-green);
+            margin-top: 15px;
+            border-top: 1px solid var(--light-green);
+            border-bottom: 1px solid var(--light-green);
+            display: inline-block;
+            padding: 5px 25px;
+        }
+
+        /* Main Image / Carousel Section */
+        .photo-section {
+            padding: 20px;
+        }
+
+        .carousel-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background-color: #f0f0f0;
+            aspect-ratio: 4 / 5;
+        }
+
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide.active {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background-color: var(--white);
+            width: 20px;
+            border-radius: 10px;
+        }
+
+        /* Message Section */
+        .section-padding {
+            padding: 40px 25px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .section-subtitle {
+            font-size: 0.85rem;
+            color: #999;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .invitation-text {
+            font-size: 0.95rem;
+            color: var(--dark-text);
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        /* Countdown Section */
+        .countdown-container {
+            background-color: rgba(226, 231, 225, 0.3);
+            border-radius: 16px;
+            padding: 30px 15px;
+            margin: 20px;
+            text-align: center;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .countdown-box {
+            background-color: var(--white);
+            padding: 12px;
+            border-radius: 8px;
+            min-width: 65px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .countdown-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* Seating Search Section */
+        .seating-section {
+            background-color: rgba(247, 245, 240, 0.6);
+            border-top: 1px solid var(--light-green);
+            border-bottom: 1px solid var(--light-green);
+            padding: 40px 25px;
+            text-align: center;
+        }
+
+        .search-box-container {
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 45px 14px 20px;
+            border: 1px solid var(--warm-sage);
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-green);
+            box-shadow: 0 4px 15px rgba(138, 154, 134, 0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--accent-green);
+            cursor: pointer;
+        }
+
+        .search-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: var(--white);
+            border: 1px dashed var(--accent-green);
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .search-result.active {
+            display: block;
+        }
+
+        .result-table-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark-text);
+            margin-top: 5px;
+        }
+
+        .result-desc {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .seat-map-container {
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--light-green);
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .seat-map-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .map-hint {
+            padding: 8px;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            background-color: #f0f4ef;
+        }
+
+        /* Modal for Seat Map */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+            overflow: auto;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        /* Information Section */
+        .info-card {
+            background-color: var(--white);
+            border: 1px solid var(--light-green);
+            border-radius: 12px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            margin-bottom: 10px;
+        }
+
+        .info-title {
+            font-size: 1.1rem;
+            color: var(--dark-text);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .info-detail {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .btn-map {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-map:hover {
+            background-color: var(--warm-sage);
+        }
+
+        /* Transportation Details */
+        .transport-list {
+            text-align: left;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .transport-item {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            border-left: 2px solid var(--light-green);
+        }
+
+        .transport-item strong {
+            color: var(--accent-green);
+            display: block;
+        }
+
+        /* RSVP Form Section */
+        .rsvp-section {
+            background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(226,231,225,0.3) 100%);
+            padding: 40px 25px 60px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--dark-text);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background-color: var(--white);
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-green);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 12px rgba(138, 154, 134, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--warm-sage);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 30px;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #aaa;
+            letter-spacing: 2px;
+        }
+
+        /* Toast notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--dark-text);
+            color: #fff;
+            text-align: center;
+            border-radius: 25px;
+            padding: 12px;
+            position: fixed;
+            z-index: 1000;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.5s, bottom 0.5s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <p class="hero-subtitle">Wedding Invitation</p>
+            <h1 class="hero-title">Stella <span>&</span> Hsiu</h1>
+            <div>
+                <p class="wedding-date-hero">2027 . 03 . 13</p>
+            </div>
+        </header>
+
+        <!-- Gallery / Photo Section -->
+        <section class="photo-section">
+            <div class="carousel-container">
+                <div class="carousel-slide active">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Wedding Photo 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" alt="Wedding Photo 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Wedding Photo 3">
+                </div>
+                
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="setSlide(0)"></span>
+                    <span class="dot" onclick="setSlide(1)"></span>
+                    <span class="dot" onclick="setSlide(2)"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Invitation Message -->
+        <section class="section-padding">
+            <h2 class="section-title">Save The Date</h2>
+            <p class="section-subtitle">誠摯邀請您見證我們的幸福時刻</p>
+            <p class="invitation-text">
+                兩顆心的交集，織就了未來的幸福。<br>
+                在這個特別的日子裡，<br>
+                我們誠摯地邀請您共享這份喜樂與甜美，<br>
+                為我們的愛情開啟全新的篇章。
+            </p>
+        </section>
+
+        <!-- Countdown Section -->
+        <section class="countdown-container">
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--accent-green); font-weight: 400;">Counting Down To Our Big Day</h3>
+            <div class="countdown-grid">
+                <div class="countdown-box">
+                    <div id="days" class="countdown-number">00</div>
+                    <div class="countdown-label">DAYS</div>
+                </div>
+                <div class="countdown-box">
+                    <div id="hours" class="countdown-number">00</div>
+                    <div class="countdown-label">HOURS</div>
+                </div>
+                <div class="countdown-box">
+                    <div id="minutes" class="countdown-number">00</div>
+                    <div class="countdown-label">MINS</div>
+                </div>
+                <div class="countdown-box">
+                    <div id="seconds" class="countdown-number">00</div>
+                    <div class="countdown-label">SECS</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seating Inquiry & Map Section -->
+        <section class="seating-section">
+            <h2 class="section-title">Seating Guide</h2>
+            <p class="section-subtitle">宴客座位查詢與平面圖</p>
+
+            <!-- Search Box -->
+            <div class="search-box-container">
+                <input type="text" id="guestNameInput" class="search-input" placeholder="請輸入您的姓名（例：王大明）" onkeyup="searchSeat()">
+                <button class="search-btn">🔍</button>
+            </div>
+
+            <!-- Search Result Container -->
+            <div id="searchResult" class="search-result">
+                <div class="result-desc">親愛的 <span id="resultGuestName" style="color: var(--accent-green); font-weight: bold;"></span>，您的座位在：</div>
+                <div id="resultTableName" class="result-table-name">男方親友 - 第 3 桌</div>
+                <div id="resultTableDesc" class="result-desc" style="margin-top: 5px;">靠近紅毯左側 / 靠近舞台</div>
+            </div>
+
+            <!-- Full Seat Map Preview -->
+            <div class="seat-map-container" onclick="openModal()">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="全區座位平面圖示意圖">
+                <div class="map-hint">🔍 點擊查看「全區座位平面圖」大圖</div>
+            </div>
+        </section>
+
+        <!-- Modal for Full-size Seat Map -->
+        <div id="mapModal" class="modal">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-content">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="全區座位平面圖大圖">
+            </div>
+        </div>
+
+        <!-- Event Information -->
+        <section class="section-padding">
+            <h2 class="section-title">Wedding Information</h2>
+            <p class="section-subtitle">宴客時間與地點</p>
+
+            <div class="info-card">
+                <div class="info-icon">✦</div>
+                <div class="info-title">時間</div>
+                <div class="info-detail">
+                    2027 年 03 月 13 日 (星期六)<br>
+                    午宴 12:00 入席 (11:30 開放大廳迎賓)
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <div class="info-title">地點</div>
+                <div class="info-detail">
+                    <strong>新悅花園酒店 鑽石廳</strong><br>
+                    嘉義市東區保順路69號
+                </div>
+                <a href="https://share.google/P88zUB2xOp4YRxkWY" target="_blank" class="btn-map">Google 地圖導航</a>
+            </div>
+
+            <!-- Transportation Details -->
+            <div class="info-card" style="text-align: left;">
+                <div class="info-title" style="text-align: center;">交通資訊</div>
+                <div class="transport-list">
+                    <div class="transport-item">
+                        <strong>🚗 自行開車</strong>
+                        國道 1 號下嘉義交流道，往嘉義市區方向，沿北港路轉世賢路至保順路即可抵達。飯店提供專屬地下與戶外免費停車場。
+                    </div>
+                    <div class="transport-item">
+                        <strong>🚄 高鐵轉乘</strong>
+                        搭至高鐵嘉義站，可轉乘 BRT 公車或計程車（約 25 分鐘車程）前往飯店。
+                    </div>
+                    <div class="transport-item">
+                        <strong>🚆 台鐵轉乘</strong>
+                        搭至嘉義火車站，搭乘計程車約 10-15 分鐘即可抵達。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Form Section -->
+        <section class="rsvp-section">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 class="section-title">RSVP</h2>
+                <p class="section-subtitle">出席統計表單</p>
+                <p style="font-size: 0.85rem; color: #777;">為了能給您最好的接待，請於 2027.02.01 前填妥回覆，謝謝您！</p>
+            </div>
+
+            <form id="rsvpForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">您的姓名 *</label>
+                    <input type="text" id="name" class="form-control" placeholder="請輸入姓名" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">聯絡電話 *</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="請輸入電話" required>
+                </div>
+
+                <div class="form-group">
+                    <label>是否出席宴會 *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="attend" value="yes" checked> 期待出席
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attend" value="no"> 遺撼無法出席
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">出席人數</label>
+                    <select id="guests" class="form-control">
+                        <option value="1">1 位</option>
+                        <option value="2">2 位</option>
+                        <option value="3">3 位</option>
+                        <option value="4">4 位</option>
+                        <option value="5">5 位以上</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="diet">飲食習慣</label>
+                    <select id="diet" class="form-control">
+                        <option value="normal">葷食</option>
+                        <option value="vegetarian">素食</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">祝福話語 / 備註</label>
+                    <textarea id="message" class="form-control" rows="3" placeholder="給新人的祝福..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">送出回覆</button>
+            </form>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Stella & Hsiu</p>
+            <p style="font-size: 0.75rem; margin-top: 5px; color: #ccc;">With Love & Gratitude</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast">已收到您的回覆，感謝您的祝福！</div>
+
+    <script>
+        // Seat Data Configuration
+        // 可以在這裡新增／編輯賓客與桌號資料
+        const seatData = [
+            { name: "王大明", table: "男方親友 - 第 1 桌 (主桌)", desc: "舞台正前方" },
+            { name: "陳小美", table: "女方親友 - 第 2 桌", desc: "主桌左側 / 靠近入口" },
+            { name: "張三", table: "男方大學同學 - 第 5 桌", desc: "紅毯右側第二桌" },
+            { name: "李四", table: "女方國中同學 - 第 6 桌", desc: "紅毯左側第二桌" }
+        ];
+
+        function searchSeat() {
+            const inputName = document.getElementById("guestNameInput").value.trim();
+            const resultDiv = document.getElementById("searchResult");
+            
+            if (inputName === "") {
+                resultDiv.classList.remove("active");
+                return;
+            }
+
+            const foundGuest = seatData.find(g => g.name.includes(inputName));
+
+            if (foundGuest) {
+                document.getElementById("resultGuestName").innerText = foundGuest.name;
+                document.getElementById("resultTableName").innerText = foundGuest.table;
+                document.getElementById("resultTableDesc").innerText = foundGuest.desc;
+            } else {
+                document.getElementById("resultGuestName").innerText = inputName;
+                document.getElementById("resultTableName").innerText = "尚未查到座位資訊";
+                document.getElementById("resultTableDesc").innerText = "請確認名字是否輸入正確，或於宴客當天由現場招待引導您入座。";
+            }
+            resultDiv.classList.add("active");
+        }
+
+        // Modal Logic for Seat Map
+        function openModal() {
+            document.getElementById("mapModal").classList.add("active");
+        }
+
+        function closeModal() {
+            document.getElementById("mapModal").classList.remove("active");
+        }
+
+        // Image Carousel Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function setSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        setInterval(() => {
+            let nextSlide = (currentSlide + 1) % slides.length;
+            setSlide(nextSlide);
+        }, 4000);
+
+        // Countdown Timer Logic
+        const weddingDate = new Date('2027-03-13T12:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = weddingDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = String(days).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Form Submit Simulation
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            document.getElementById('rsvpForm').reset();
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
